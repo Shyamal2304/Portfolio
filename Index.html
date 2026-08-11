@@ -1,0 +1,2454 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shyamal — AI Engineer | Agentic AI, GenAI &amp; LLM Workflows</title>
+  <meta name="description" content="AI Engineer specializing in Agentic AI, Generative AI, RAG, and LLM workflows. End-to-end autonomous systems, AutoML pipelines, and production MLOps." />
+  <meta name="author" content="Shyamal" />
+  <meta property="og:title" content="Shyamal — AI Engineer" />
+  <meta property="og:description" content="Agentic AI, GenAI &amp; LLM Workflows | Autonomous multi-agent pipelines &amp; AutoML" />
+  <meta property="og:type" content="website" />
+
+  <!-- Google Fonts: Syne (Display), Outfit (Body), JetBrains Mono (Tech/Mono) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --bg-dark: #050505;
+      --bg-card: #0a0a0a;
+      --bg-elevated: #111114;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-medium: rgba(255, 255, 255, 0.14);
+      --border-highlight: rgba(255, 255, 255, 0.32);
+      --text-main: #f4f4f5;
+      --text-muted: #a1a1aa;
+      --text-faint: #71717a;
+      --text-dim: #52525b;
+      --accent: #ffffff;
+      --font-display: 'Syne', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: var(--font-body);
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    ::selection {
+      background: #ffffff;
+      color: #050505;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #050505;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27272a;
+      border-radius: 99px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3f3f46;
+    }
+
+    /* SVG Grain Noise Overlay */
+    .noise-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 99;
+      pointer-events: none;
+      opacity: 0.038;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Typography Classes */
+    .font-display { font-family: var(--font-display); }
+    .font-body { font-family: var(--font-body); }
+    .font-mono { font-family: var(--font-mono); }
+
+    .tracking-tighter-x { letter-spacing: -0.04em; }
+
+    .overline-tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--text-faint);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .sec-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .sec-label .sec-num {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-faint);
+      letter-spacing: 0.15em;
+    }
+    .sec-label .sec-line {
+      width: 2.5rem;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.2);
+    }
+    .sec-label .sec-name {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--text-muted);
+    }
+
+    /* Layout & Container */
+    .container-custom {
+      max-width: 1380px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+    @media (min-width: 640px) { .container-custom { padding-left: 2.5rem; padding-right: 2.5rem; } }
+    @media (min-width: 1024px) { .container-custom { padding-left: 4rem; padding-right: 4rem; } }
+
+    /* Nav Styling */
+    .nav-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .nav-bar.scrolled {
+      background: rgba(5, 5, 5, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    /* Interactive Spotlight Card */
+    .spotlight-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 1.25rem;
+      overflow: hidden;
+      transition: border-color 0.4s ease, transform 0.4s ease;
+    }
+    .spotlight-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      background: radial-gradient(
+        600px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(255, 255, 255, 0.08),
+        transparent 45%
+      );
+      pointer-events: none;
+      z-index: 1;
+    }
+    .spotlight-card:hover {
+      border-color: var(--border-highlight);
+    }
+    .spotlight-card:hover::before {
+      opacity: 1;
+    }
+
+    /* Hero Headline Line Mask Animation */
+    .line-mask {
+      overflow: hidden;
+      display: block;
+    }
+    .line-anim {
+      display: block;
+      transform: translateY(105%);
+      opacity: 0;
+      animation: revealUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .line-anim:nth-child(1) { animation-delay: 0.2s; }
+    .line-anim:nth-child(2) { animation-delay: 0.35s; }
+    .line-anim:nth-child(3) { animation-delay: 0.5s; }
+
+    @keyframes revealUp {
+      from { transform: translateY(105%); opacity: 0; }
+      to { transform: translateY(0%); opacity: 1; }
+    }
+
+    /* Marquee Track */
+    .marquee-wrapper {
+      overflow: hidden;
+      white-space: nowrap;
+      display: flex;
+      user-select: none;
+    }
+    .marquee-track {
+      display: inline-flex;
+      align-items: center;
+      gap: 2rem;
+      animation: marqueeScroll 30s linear infinite;
+      flex-shrink: 0;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+    @keyframes marqueeScroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* Outlined Text Effect */
+    .outline-text {
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(255, 255, 255, 0.22);
+      transition: -webkit-text-stroke 0.3s ease, color 0.3s ease;
+    }
+    .outline-text:hover {
+      -webkit-text-stroke: 1px rgba(255, 255, 255, 0.6);
+      color: rgba(255, 255, 255, 0.08);
+    }
+
+    /* Sticky Stacking Projects */
+    .sticky-project {
+      position: sticky;
+      transition: transform 0.3s ease;
+    }
+
+    /* Reveal On Scroll */
+    .reveal-elem {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+    .reveal-elem.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Buttons */
+    .btn-white {
+      background: #ffffff;
+      color: #050505;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      padding: 0.85rem 1.85rem;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-white:hover {
+      background: transparent;
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.5);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      padding: 0.6rem 1.3rem;
+      border-radius: 9999px;
+      border: 1px solid var(--border-subtle);
+      transition: all 0.3s ease;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .btn-outline:hover {
+      color: #ffffff;
+      border-color: var(--border-highlight);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .btn-link {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.25s ease;
+      position: relative;
+    }
+    .btn-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0%;
+      height: 1px;
+      background: #ffffff;
+      transition: width 0.3s ease;
+    }
+    .btn-link:hover {
+      color: #ffffff;
+    }
+    .btn-link:hover::after {
+      width: 100%;
+    }
+
+    /* Modal Backdrop */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 999999;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+    .modal-backdrop.active {
+      display: flex !important;
+    }
+    .modal-content {
+      background: #0d0d10;
+      border: 1px solid var(--border-highlight);
+      border-radius: 1.5rem;
+      max-width: 820px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 2.5rem;
+      position: relative;
+      transform: scale(0.95) translateY(20px);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .modal-backdrop.active .modal-content {
+      transform: scale(1) translateY(0);
+    }
+
+    /* Toast */
+    .toast-msg {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 150;
+      background: #ffffff;
+      color: #050505;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      padding: 0.75rem 1.25rem;
+      border-radius: 9999px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .toast-msg.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Mobile Drawer */
+    .mobile-menu {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 5, 5, 0.96);
+      backdrop-filter: blur(20px);
+      z-index: 45;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 2rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .mobile-menu.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .mobile-menu a {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .mobile-menu a:hover {
+      color: #ffffff;
+    }
+
+    /* Pulse Dot */
+    .pulse-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+      animation: pulseAnim 2s infinite;
+    }
+    @keyframes pulseAnim {
+      0% { opacity: 0.3; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.3); }
+      100% { opacity: 0.3; transform: scale(0.9); }
+    }
+
+    /* Watermark text */
+    .watermark-name {
+      font-family: var(--font-display);
+      font-size: clamp(80px, 22vw, 320px);
+      font-weight: 800;
+      line-height: 0.85;
+      letter-spacing: -0.04em;
+      color: rgba(255, 255, 255, 0.04);
+      text-align: center;
+      user-select: none;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    /* Filter pills */
+    .filter-btn {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      padding: 0.5rem 1.1rem;
+      border-radius: 9999px;
+      background: transparent;
+      color: var(--text-faint);
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .filter-btn:hover {
+      color: var(--text-main);
+      border-color: var(--border-medium);
+    }
+    .filter-btn.active {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    /* Agent Simulation Chips */
+    .agent-chip {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 0.35rem 0.75rem;
+      border-radius: 9999px;
+      background: rgba(255,255,255,0.03);
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.2s ease;
+    }
+    .agent-chip:hover {
+      color: #ffffff;
+      border-color: var(--border-highlight);
+      background: rgba(255,255,255,0.08);
+    }
+    .agent-chip.active {
+      background: rgba(255,255,255,0.14);
+      color: #ffffff;
+      border-color: rgba(255,255,255,0.45);
+    }
+
+    @media (min-width: 1024px) {
+      .hero-grid-layout {
+        grid-template-columns: 1.1fr 0.9fr !important;
+        gap: 3.5rem !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Noise Overlay -->
+  <div class="noise-overlay" aria-hidden="true"></div>
+
+  <!-- Navigation Bar -->
+  <header id="main-header" class="nav-bar">
+    <div class="container-custom" style="padding-top: 1.25rem; padding-bottom: 1.25rem; display: flex; align-items: center; justify-content: space-between;">
+      <a href="#top" class="font-display" style="font-size: 1.25rem; font-weight: 800; text-decoration: none; color: #ffffff; letter-spacing: -0.02em;">
+        Shyamal<span style="color: var(--text-dim); font-weight: 600;">.ai</span>
+      </a>
+
+      <!-- Desktop Links -->
+      <nav style="display: none; align-items: center; gap: 2.25rem;" id="desktop-nav" class="desktop-only">
+        <a href="#about" class="btn-link">About</a>
+        <a href="#skills" class="btn-link">Skills</a>
+        <a href="#projects" class="btn-link">Work</a>
+        <a href="#experience" class="btn-link">Experience</a>
+        <a href="#contact" class="btn-link">Contact</a>
+        <a href="Shyamal_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-link" style="display: inline-flex; align-items: center; gap: 0.25rem;">
+          <span>Resume</span>
+          <i data-lucide="arrow-up-right" style="width: 12px; height: 12px;"></i>
+        </a>
+      </nav>
+
+      <div style="display: flex; align-items: center; gap: 0.75rem;">
+        <a href="https://github.com/Shyamal2304" target="_blank" rel="noopener noreferrer" onclick="openExternalUrl(event, 'https://github.com/Shyamal2304')" aria-label="GitHub Profile" class="btn-outline desktop-only" style="display: none; padding: 0; width: 36px; height: 36px; align-items: center; justify-content: center; border-radius: 50%;">
+          <i data-lucide="github" style="width: 15px; height: 15px;"></i>
+        </a>
+        <a href="https://www.linkedin.com/in/shyamal-s-36678031a" target="_blank" rel="noopener noreferrer" onclick="openExternalUrl(event, 'https://www.linkedin.com/in/shyamal-s-36678031a')" aria-label="LinkedIn Profile" class="btn-outline desktop-only" style="display: none; padding: 0; width: 36px; height: 36px; align-items: center; justify-content: center; border-radius: 50%;">
+          <i data-lucide="linkedin" style="width: 15px; height: 15px;"></i>
+        </a>
+        <button onclick="openLetsTalkModal()" class="btn-white" style="font-size: 0.7rem; padding: 0.55rem 1.25rem; cursor: pointer;" id="nav-cta-btn">
+          <span>Let's talk</span>
+          <i data-lucide="message-square" style="width: 13px; height: 13px;"></i>
+        </button>
+        <button id="mobile-toggle" aria-label="Toggle menu" style="display: inline-flex; background: transparent; border: 1px solid var(--border-subtle); color: #ffffff; border-radius: 50%; width: 42px; height: 42px; align-items: center; justify-content: center; cursor: pointer;">
+          <i data-lucide="menu" style="width: 18px; height: 18px;"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Fullscreen Menu -->
+  <div id="mobile-menu-drawer" class="mobile-menu">
+    <button id="mobile-close" aria-label="Close menu" style="position: absolute; top: 1.5rem; right: 1.5rem; background: transparent; border: 1px solid var(--border-subtle); color: #ffffff; border-radius: 50%; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; cursor: pointer;">
+      <i data-lucide="x" style="width: 20px; height: 20px;"></i>
+    </button>
+    <a href="#about" class="mobile-nav-link">About</a>
+    <a href="#skills" class="mobile-nav-link">Skills</a>
+    <a href="#projects" class="mobile-nav-link">Work</a>
+    <a href="#experience" class="mobile-nav-link">Experience</a>
+    <a href="#contact" class="mobile-nav-link">Contact</a>
+    <div style="display: flex; flex-direction: column; gap: 0.75rem; align-items: center; margin-top: 1.25rem;">
+      <button onclick="document.getElementById('mobile-menu-drawer').classList.remove('open'); openLetsTalkModal();" class="btn-white" style="cursor: pointer;">
+        <span>Let's Talk</span>
+        <i data-lucide="message-square" style="width: 14px; height: 14px;"></i>
+      </button>
+      <div style="display: flex; gap: 0.75rem; align-items: center; margin-top: 0.25rem;">
+        <a href="https://github.com/Shyamal2304" target="_blank" rel="noopener noreferrer" onclick="openExternalUrl(event, 'https://github.com/Shyamal2304')" class="btn-outline" style="font-size: 0.72rem; padding: 0.5rem 1rem;">
+          <i data-lucide="github" style="width: 14px; height: 14px;"></i>
+          <span>GitHub</span>
+        </a>
+        <a href="https://www.linkedin.com/in/shyamal-s-36678031a" target="_blank" rel="noopener noreferrer" onclick="openExternalUrl(event, 'https://www.linkedin.com/in/shyamal-s-36678031a')" class="btn-outline" style="font-size: 0.72rem; padding: 0.5rem 1rem;">
+          <i data-lucide="linkedin" style="width: 14px; height: 14px;"></i>
+          <span>LinkedIn</span>
+        </a>
+      </div>
+      <a href="Shyamal_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-outline" style="font-size: 0.72rem; margin-top: 0.25rem;">
+        <span>Resume PDF</span>
+        <i data-lucide="external-link" style="width: 13px; height: 13px;"></i>
+      </a>
+    </div>
+  </div>
+
+  <main id="top">
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="hero" style="position: relative; min-height: 100vh; width: 100%; display: flex; flex-direction: column; justify-content: center; overflow: hidden; border-bottom: 1px solid var(--border-subtle); padding-top: 7rem; padding-bottom: 5rem;">
+      
+      <!-- Interactive Agentic Node Canvas Field -->
+      <canvas id="node-field-canvas" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: auto; z-index: 1; mask-image: radial-gradient(circle at 60% 45%, black 30%, transparent 80%); -webkit-mask-image: radial-gradient(circle at 60% 45%, black 30%, transparent 80%); opacity: 0.75;"></canvas>
+
+      <div class="container-custom" style="position: relative; z-index: 10;">
+        
+        <div class="hero-grid-layout" style="display: grid; grid-template-columns: 1fr; gap: 3rem; align-items: center;">
+          
+          <!-- Left: Hero Intro & Headline -->
+          <div>
+            <!-- Live Tagline Status -->
+            <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.75rem;">
+              <div class="pulse-dot"></div>
+              <span class="overline-tag" style="color: var(--text-muted);">
+                AI Engineer &nbsp;|&nbsp; Agentic AI, GenAI &amp; LLM Workflows
+              </span>
+            </div>
+
+            <!-- Giant Animated Headline -->
+            <h1 class="font-display tracking-tighter-x" style="font-weight: 800; line-height: 0.94; font-size: clamp(38px, 6.4vw, 84px); margin-bottom: 2rem;">
+              <span class="line-mask"><span class="line-anim">AI Engineer</span></span>
+              <span class="line-mask"><span class="line-anim">Agentic AI, GenAI</span></span>
+              <span class="line-mask"><span class="line-anim" style="color: rgba(255, 255, 255, 0.85);">&amp; LLM Workflows</span></span>
+            </h1>
+
+            <!-- Lede Subtext -->
+            <p class="font-body" style="font-size: clamp(1rem, 1.25vw, 1.15rem); color: var(--text-muted); max-width: 540px; line-height: 1.7; margin-bottom: 2.5rem;">
+              I build autonomous, tool-using AI systems — retrieval-grounded assistants and multi-agent pipelines that plan, act, and self-correct.
+            </p>
+
+            <!-- CTA Action Buttons -->
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem;">
+              <a href="#projects" class="btn-white">
+                <span>View Work</span>
+                <i data-lucide="arrow-down" style="width: 14px; height: 14px;"></i>
+              </a>
+              <button onclick="openLetsTalkModal()" class="btn-link" style="font-size: 0.75rem; background: transparent; border: none; cursor: pointer; padding: 0;">
+                Get in touch
+              </button>
+              <a href="Shyamal_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-outline" style="font-size: 0.7rem;">
+                <span>Resume</span>
+                <i data-lucide="external-link" style="width: 12px; height: 12px;"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Live AI Agent Terminal -->
+          <div class="spotlight-card" style="background: rgba(10, 10, 14, 0.88); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.14); border-radius: 1.25rem; overflow: hidden; box-shadow: 0 25px 60px rgba(0,0,0,0.7);">
+            
+            <!-- Terminal Title Bar -->
+            <div style="background: #08080a; border-bottom: 1px solid var(--border-subtle); padding: 0.85rem 1.25rem; display: flex; align-items: center; justify-content: space-between;">
+              <div style="display: flex; align-items: center; gap: 0.5rem;">
+                <span style="width: 10px; height: 10px; border-radius: 50%; background: #ef4444; display: inline-block;"></span>
+                <span style="width: 10px; height: 10px; border-radius: 50%; background: #eab308; display: inline-block;"></span>
+                <span style="width: 10px; height: 10px; border-radius: 50%; background: #22c55e; display: inline-block;"></span>
+                <span class="font-mono" style="font-size: 0.7rem; color: var(--text-faint); margin-left: 0.5rem;">meta_ai_agent_runtime.py</span>
+              </div>
+              <div style="display: flex; align-items: center; gap: 0.4rem;">
+                <span class="pulse-dot" style="width: 5px; height: 5px;"></span>
+                <span class="font-mono" style="font-size: 0.65rem; color: #4ade80;">LIVE AGENT RUNTIME</span>
+              </div>
+            </div>
+
+            <!-- Terminal Interactive Action Selector -->
+            <div style="padding: 0.85rem 1.25rem; border-bottom: 1px solid var(--border-subtle); background: rgba(255,255,255,0.02); display: flex; gap: 0.45rem; flex-wrap: wrap;">
+              <button onclick="runAgentScenario('council')" class="agent-chip active" id="chip-council">
+                <i data-lucide="bot" style="width: 12px; height: 12px;"></i> Multi-Agent Council
+              </button>
+              <button onclick="runAgentScenario('blackbox')" class="agent-chip" id="chip-blackbox">
+                <i data-lucide="sparkles" style="width: 12px; height: 12px;"></i> Black-Box Breaker
+              </button>
+              <button onclick="runAgentScenario('adversarial')" class="agent-chip" id="chip-adversarial">
+                <i data-lucide="shield-alert" style="width: 12px; height: 12px;"></i> Red-Team &amp; Leakage
+              </button>
+              <button onclick="runAgentScenario('deploy')" class="agent-chip" id="chip-deploy">
+                <i data-lucide="box" style="width: 12px; height: 12px;"></i> FastAPI Production
+              </button>
+            </div>
+
+            <!-- Terminal Stream Body -->
+            <div id="terminal-stream-box" style="padding: 1.25rem; font-family: var(--font-mono); font-size: 0.76rem; line-height: 1.7; min-height: 240px; max-height: 290px; overflow-y: auto; color: var(--text-muted); background: #050507;">
+              <!-- Streamed real-time log lines injected here -->
+            </div>
+
+            <!-- Terminal Status Footer -->
+            <div style="background: #08080a; border-top: 1px solid var(--border-subtle); padding: 0.65rem 1.25rem; display: flex; justify-content: space-between; align-items: center;">
+              <span class="font-mono" style="font-size: 0.65rem; color: var(--text-faint);" id="terminal-status-text">Ready &bull; Click any chip to run live simulation</span>
+              <button onclick="rerunCurrentScenario()" style="background: transparent; border: none; font-family: var(--font-mono); font-size: 0.65rem; color: var(--text-muted); cursor: pointer; display: flex; align-items: center; gap: 0.35rem;">
+                <i data-lucide="rotate-ccw" style="width: 11px; height: 11px;"></i> Re-run
+              </button>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Scroll cue -->
+      <div style="position: absolute; bottom: 1.5rem; left: 50%; transform: translateX(-50%); z-index: 10; pointer-events: none;">
+        <span class="overline-tag" style="font-size: 0.65rem; color: var(--text-dim); letter-spacing: 0.25em;">SCROLL</span>
+      </div>
+    </section>
+
+    <!-- ==================== MARQUEE BANNER ==================== -->
+    <section style="border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); background: #080808; padding: 2rem 0; overflow: hidden;" aria-hidden="true">
+      <div class="marquee-wrapper">
+        <div class="marquee-track">
+          <span class="font-display outline-text" style="font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 800; letter-spacing: -0.03em;">AGENTIC AI</span>
+          <span style="color: var(--text-dim); font-size: 1.5rem;">✦</span>
+          <span class="font-display outline-text" style="font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 800; letter-spacing: -0.03em;">GENAI</span>
+          <span style="color: var(--text-dim); font-size: 1.5rem;">✦</span>
+          <span class="font-display outline-text" style="font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 800; letter-spacing: -0.03em;">LLM WORKFLOWS</span>
+          <span style="color: var(--text-dim); font-size: 1.5rem;">✦</span>
+          <span class="font-display outline-text" style="font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 800; letter-spacing: -0.03em;">RAG</span>
+          <span style="color: var(--text-dim); font-size: 1.5rem;">✦</span>
+          <span class="font-display outline-text" style="font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 800; letter-spacing: -0.03em;">MULTI-AGENT</span>
+          <span style="color: var(--text-dim); font-size: 1.5rem;">✦</span>
+          <span class="font-display outline-text" style="font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 800; letter-spacing: -0.03em;">VECTOR SEARCH</span>
+          <span style="color: var(--text-dim); font-size: 1.5rem;">✦</span>
+          <span class="font-display outline-text" style="font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 800; letter-spacing: -0.03em;">PYTHON</span>
+          <span style="color: var(--text-dim); font-size: 1.5rem;">✦</span>
+        </div>
+        <!-- Duplicate for continuous loop -->
+        <div class="marquee-track">
+          <span class="font-display outline-text" style="font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 800; letter-spacing: -0.03em;">AGENTIC AI</span>
+          <span style="color: var(--text-dim); font-size: 1.5rem;">✦</span>
+          <span class="font-display outline-text" style="font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 800; letter-spacing: -0.03em;">GENAI</span>
+          <span style="color: var(--text-dim); font-size: 1.5rem;">✦</span>
+          <span class="font-display outline-text" style="font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 800; letter-spacing: -0.03em;">LLM WORKFLOWS</span>
+          <span style="color: var(--text-dim); font-size: 1.5rem;">✦</span>
+          <span class="font-display outline-text" style="font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 800; letter-spacing: -0.03em;">RAG</span>
+          <span style="color: var(--text-dim); font-size: 1.5rem;">✦</span>
+          <span class="font-display outline-text" style="font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 800; letter-spacing: -0.03em;">MULTI-AGENT</span>
+          <span style="color: var(--text-dim); font-size: 1.5rem;">✦</span>
+          <span class="font-display outline-text" style="font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 800; letter-spacing: -0.03em;">VECTOR SEARCH</span>
+          <span style="color: var(--text-dim); font-size: 1.5rem;">✦</span>
+          <span class="font-display outline-text" style="font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 800; letter-spacing: -0.03em;">PYTHON</span>
+          <span style="color: var(--text-dim); font-size: 1.5rem;">✦</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== (01) ABOUT SECTION ==================== -->
+    <section id="about" style="padding-top: 8rem; padding-bottom: 8rem; border-bottom: 1px solid var(--border-subtle);" class="reveal-elem">
+      <div class="container-custom">
+        <div class="sec-label">
+          <span class="sec-num">(01)</span>
+          <span class="sec-line"></span>
+          <span class="sec-name">About</span>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr; gap: 3.5rem;" class="about-grid-layout">
+          <!-- Left Main Text -->
+          <div>
+            <h2 class="font-display tracking-tighter-x" style="font-size: clamp(1.85rem, 3.2vw, 3rem); font-weight: 700; line-height: 1.15; max-width: 780px;">
+              I design and build AI systems that solve complex problems and create real impact.
+            </h2>
+            <p class="font-body" style="margin-top: 2rem; color: var(--text-muted); font-size: 1.1rem; line-height: 1.8; max-width: 680px;">
+              I'm an AI Engineer specializing in Agentic AI, Generative AI and LLM workflows. I enjoy building end-to-end systems — from data pipelines and model training to orchestration, evaluation and deployment. My focus is creating scalable, reliable and impactful AI solutions, backed by a strong foundation in machine learning and big-data technologies.
+            </p>
+          </div>
+
+          <!-- Right Bento Stat Grid -->
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border-subtle); border: 1px solid var(--border-subtle); border-radius: 1.25rem; overflow: hidden; height: fit-content;">
+            
+            <div style="background: #08080a; padding: 2rem 1.75rem; transition: background 0.3s;" class="stat-cell">
+              <div class="font-display tracking-tighter-x" style="font-size: clamp(2rem, 3vw, 2.75rem); font-weight: 800; color: #ffffff;">
+                <span class="stat-counter" data-target="8.67" data-decimals="2">0.00</span>
+              </div>
+              <div class="font-mono" style="font-size: 0.68rem; color: var(--text-faint); margin-top: 0.5rem; text-transform: uppercase; letter-spacing: 0.12em;">
+                CGPA — B.Tech AI &amp; DS
+              </div>
+            </div>
+
+            <div style="background: #08080a; padding: 2rem 1.75rem; transition: background 0.3s;" class="stat-cell">
+              <div class="font-display tracking-tighter-x" style="font-size: clamp(2rem, 3vw, 2.75rem); font-weight: 800; color: #ffffff;">
+                IRJET
+              </div>
+              <div class="font-mono" style="font-size: 0.68rem; color: var(--text-faint); margin-top: 0.5rem; text-transform: uppercase; letter-spacing: 0.12em;">
+                Published (IF 8.315)
+              </div>
+            </div>
+
+            <div style="background: #08080a; padding: 2rem 1.75rem; transition: background 0.3s;" class="stat-cell">
+              <div class="font-display tracking-tighter-x" style="font-size: clamp(2rem, 3vw, 2.75rem); font-weight: 800; color: #ffffff;">
+                <span class="stat-counter" data-target="1" data-decimals="0">0</span>
+              </div>
+              <div class="font-mono" style="font-size: 0.68rem; color: var(--text-faint); margin-top: 0.5rem; text-transform: uppercase; letter-spacing: 0.12em;">
+                Industry Internship
+              </div>
+            </div>
+
+            <div style="background: #08080a; padding: 2rem 1.75rem; transition: background 0.3s;" class="stat-cell">
+              <div class="font-display tracking-tighter-x" style="font-size: clamp(2rem, 3vw, 2.75rem); font-weight: 800; color: #ffffff;">
+                <span class="stat-counter" data-target="10" data-decimals="0" data-suffix="+">0+</span>
+              </div>
+              <div class="font-mono" style="font-size: 0.68rem; color: var(--text-faint); margin-top: 0.5rem; text-transform: uppercase; letter-spacing: 0.12em;">
+                Projects Built
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== (02) CAPABILITIES SECTION ==================== -->
+    <section id="skills" style="padding-top: 8rem; padding-bottom: 8rem; border-bottom: 1px solid var(--border-subtle); background: #060608;" class="reveal-elem">
+      <div class="container-custom">
+        <div class="sec-label">
+          <span class="sec-num">(02)</span>
+          <span class="sec-line"></span>
+          <span class="sec-name">Capabilities</span>
+        </div>
+
+        <h2 class="font-display tracking-tighter-x" style="font-size: clamp(1.85rem, 3.2vw, 3rem); font-weight: 700; line-height: 1.1; margin-bottom: 3.5rem; max-width: 800px;">
+          A full-stack AI toolkit, from agents to infra.
+        </h2>
+
+        <!-- Bento Grid for Capabilities -->
+        <div style="display: grid; grid-template-columns: repeat(12, 1fr); gap: 1.25rem;" class="skills-grid">
+          
+          <!-- Card 1: Orchestration (Large Feature Span) -->
+          <div class="spotlight-card skill-card-1" style="grid-column: span 12; padding: 2.5rem; display: flex; flex-direction: column; justify-content: space-between; min-height: 280px; position: relative;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+              <span class="font-mono" style="font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--text-faint);">01 / Orchestration</span>
+              <div style="display: flex; gap: 0.4rem; flex-wrap: wrap;">
+                <span class="font-mono" style="font-size: 0.65rem; border: 1px solid var(--border-subtle); padding: 0.25rem 0.65rem; border-radius: 999px; color: var(--text-muted);">LangChain</span>
+                <span class="font-mono" style="font-size: 0.65rem; border: 1px solid var(--border-subtle); padding: 0.25rem 0.65rem; border-radius: 999px; color: var(--text-muted);">GPT-4o</span>
+                <span class="font-mono" style="font-size: 0.65rem; border: 1px solid var(--border-subtle); padding: 0.25rem 0.65rem; border-radius: 999px; color: var(--text-muted);">Groq</span>
+              </div>
+            </div>
+            <div style="margin-top: 3rem;">
+              <h3 class="font-display tracking-tighter-x" style="font-size: 1.75rem; font-weight: 700; margin-bottom: 0.75rem; color: #ffffff;">
+                Agentic AI &amp; LLM Workflows
+              </h3>
+              <p class="font-body" style="font-size: 0.95rem; color: var(--text-muted); max-width: 580px; line-height: 1.65;">
+                LangChain agents, LLM-assisted auditing, counterfactual reasoning and natural-language Q&amp;A over ML experiments.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 2: AutoML -->
+          <div class="spotlight-card skill-card-2" style="grid-column: span 12; padding: 2.25rem; display: flex; flex-direction: column; justify-content: space-between; min-height: 240px;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+              <span class="font-mono" style="font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--text-faint);">02 / AutoML</span>
+              <span class="font-mono" style="font-size: 0.65rem; border: 1px solid var(--border-subtle); padding: 0.25rem 0.65rem; border-radius: 999px; color: var(--text-muted);">Optuna &bull; SHAP</span>
+            </div>
+            <div style="margin-top: 2rem;">
+              <h3 class="font-display tracking-tighter-x" style="font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem; color: #ffffff;">
+                Automated ML
+              </h3>
+              <p class="font-body" style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6;">
+                End-to-end AutoML: preprocessing, feature engineering, tuning and interpretability.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 3: Generative AI -->
+          <div class="spotlight-card skill-card-3" style="grid-column: span 12; padding: 2.25rem; display: flex; flex-direction: column; justify-content: space-between; min-height: 240px;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+              <span class="font-mono" style="font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--text-faint);">03 / Generation</span>
+              <span class="font-mono" style="font-size: 0.65rem; border: 1px solid var(--border-subtle); padding: 0.25rem 0.65rem; border-radius: 999px; color: var(--text-muted);">Prompting &bull; Gradio</span>
+            </div>
+            <div style="margin-top: 2rem;">
+              <h3 class="font-display tracking-tighter-x" style="font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem; color: #ffffff;">
+                Generative AI
+              </h3>
+              <p class="font-body" style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6;">
+                Prompt engineering, structured output and abstract generation from LLM backends.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 4: Python & Data -->
+          <div class="spotlight-card skill-card-4" style="grid-column: span 12; padding: 2.25rem; display: flex; flex-direction: column; justify-content: space-between; min-height: 220px;">
+            <span class="font-mono" style="font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--text-faint);">04 / Core</span>
+            <div style="margin-top: 2rem;">
+              <h3 class="font-display tracking-tighter-x" style="font-size: 1.4rem; font-weight: 700; margin-bottom: 0.5rem; color: #ffffff;">
+                Python &amp; Data
+              </h3>
+              <p class="font-body" style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6;">
+                Clean, production Python and high-performance data microservices.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 5: Big Data -->
+          <div class="spotlight-card skill-card-5" style="grid-column: span 12; padding: 2.25rem; display: flex; flex-direction: column; justify-content: space-between; min-height: 220px;">
+            <span class="font-mono" style="font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--text-faint);">05 / Big Data</span>
+            <div style="margin-top: 2rem;">
+              <h3 class="font-display tracking-tighter-x" style="font-size: 1.4rem; font-weight: 700; margin-bottom: 0.5rem; color: #ffffff;">
+                Data Engineering
+              </h3>
+              <p class="font-body" style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6;">
+                SQL analysis, EDA and large-scale processing with Apache Spark and Hadoop.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 6: MLOps & Deploy -->
+          <div class="spotlight-card skill-card-6" style="grid-column: span 12; padding: 2.25rem; display: flex; flex-direction: column; justify-content: space-between; min-height: 220px;">
+            <span class="font-mono" style="font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--text-faint);">06 / Delivery</span>
+            <div style="margin-top: 2rem;">
+              <h3 class="font-display tracking-tighter-x" style="font-size: 1.4rem; font-weight: 700; margin-bottom: 0.5rem; color: #ffffff;">
+                MLOps &amp; Deploy
+              </h3>
+              <p class="font-body" style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6;">
+                Containerized, reproducible model delivery with FastAPI, Docker &amp; MLflow.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== (03) SELECTED WORK SECTION ==================== -->
+    <section id="projects" style="padding-top: 8rem; padding-bottom: 8rem; border-bottom: 1px solid var(--border-subtle);" class="reveal-elem">
+      <div class="container-custom">
+        <div style="display: flex; flex-direction: column; gap: 1.5rem; margin-bottom: 3.5rem;">
+          <div class="sec-label" style="margin-bottom: 0;">
+            <span class="sec-num">(03)</span>
+            <span class="sec-line"></span>
+            <span class="sec-name">Selected Work</span>
+          </div>
+
+          <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1.5rem;">
+            <h2 class="font-display tracking-tighter-x" style="font-size: clamp(1.85rem, 3.2vw, 3rem); font-weight: 700; line-height: 1.1; max-width: 700px;">
+              Systems that think, act, and ship.
+            </h2>
+            
+            <!-- Category Filter Tabs -->
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;" id="project-filters">
+              <button class="filter-btn active" data-filter="all">All</button>
+              <button class="filter-btn" data-filter="agentic">Agentic AI</button>
+              <button class="filter-btn" data-filter="automl">AutoML</button>
+              <button class="filter-btn" data-filter="ml">Machine Learning</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sticky Stacked Projects Container -->
+        <div style="display: flex; flex-direction: column; gap: 2.5rem;" id="projects-list">
+
+          <!-- PROJECT 01: MetaAI AutoML Platform -->
+          <div class="sticky-project" style="top: 88px;" data-category="agentic automl">
+            <div class="spotlight-card" style="display: grid; grid-template-columns: 1fr;" class="project-inner-grid">
+              <div style="padding: 2.5rem; display: flex; flex-direction: column; justify-content: space-between; z-index: 2;">
+                <div>
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                    <span class="font-display" style="font-size: 3.5rem; font-weight: 800; color: rgba(255, 255, 255, 0.12); line-height: 1;">01</span>
+                    <span class="font-mono" style="font-size: 0.75rem; color: var(--text-faint);">2026 &bull; Published IRJET (IF 8.315)</span>
+                  </div>
+                  <h3 class="font-display tracking-tighter-x" style="font-size: clamp(1.5rem, 2.2vw, 2.25rem); font-weight: 700; line-height: 1.15; margin-bottom: 1rem; color: #ffffff;">
+                    MetaAI — Automated ML Pipeline Platform
+                  </h3>
+                  <p class="font-body" style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.7; max-width: 540px;">
+                    A production-grade AutoML platform with a unified 8-module pipeline — from CSV ingestion and MICE imputation to Optuna tuning, SHAP explainability, fairness auditing and one-click FastAPI export. Adds LLM agentic auditing for post-mortems and NL Q&amp;A. Published in IRJET (IF 8.315).
+                  </p>
+                  <div style="display: flex; gap: 0.45rem; flex-wrap: wrap; margin-top: 1.75rem;">
+                    <span class="font-mono" style="font-size: 0.65rem; border: 1px solid var(--border-subtle); padding: 0.3rem 0.75rem; border-radius: 999px; color: var(--text-muted);">LangChain</span>
+                    <span class="font-mono" style="font-size: 0.65rem; border: 1px solid var(--border-subtle); padding: 0.3rem 0.75rem; border-radius: 999px; color: var(--text-muted);">Optuna</span>
+                    <span class="font-mono" style="font-size: 0.65rem; border: 1px solid var(--border-subtle); padding: 0.3rem 0.75rem; border-radius: 999px; color: var(--text-muted);">SHAP</span>
+                    <span class="font-mono" style="font-size: 0.65rem; border: 1px solid var(--border-subtle); padding: 0.3rem 0.75rem; border-radius: 999px; color: var(--text-muted);">FastAPI</span>
+                    <span class="font-mono" style="font-size: 0.65rem; border: 1px solid var(--border-subtle); padding: 0.3rem 0.75rem; border-radius: 999px; color: var(--text-muted);">Gradio</span>
+                    <span class="font-mono" style="font-size: 0.65rem; border: 1px solid var(--border-subtle); padding: 0.3rem 0.75rem; border-radius: 999px; color: var(--text-muted);">Docker</span>
+                  </div>
+                </div>
+
+                <div style="margin-top: 2.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+                  <button class="open-modal-btn" onclick="openCaseStudy(0)" data-project="0" style="background: transparent; border: none; font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.18em; color: #ffffff; display: inline-flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                    <span>Case study</span>
+                    <i data-lucide="arrow-up-right" style="width: 14px; height: 14px;"></i>
+                  </button>
+                  <div style="display: flex; gap: 1.5rem;">
+                    <div><span class="font-mono" style="font-size: 0.75rem; font-weight: 700; color: #ffffff;"><span class="stat-counter" data-target="98.90" data-decimals="2" data-suffix="%">0.00%</span></span> <span class="font-mono" style="font-size: 0.65rem; color: var(--text-faint);">Accuracy</span></div>
+                    <div><span class="font-mono" style="font-size: 0.75rem; font-weight: 700; color: #ffffff;"><span class="stat-counter" data-target="0.995" data-decimals="3">0.000</span></span> <span class="font-mono" style="font-size: 0.65rem; color: var(--text-faint);">AUC-ROC</span></div>
+                    <div><span class="font-mono" style="font-size: 0.75rem; font-weight: 700; color: #ffffff;"><span class="stat-counter" data-target="28" data-decimals="0" data-suffix="ms">0ms</span></span> <span class="font-mono" style="font-size: 0.65rem; color: var(--text-faint);">Latency</span></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Visual Image with Gradient Overlay -->
+              <div style="position: relative; min-height: 280px; overflow: hidden; background: #000000;">
+                <img src="https://images.unsplash.com/photo-1600132806370-bf17e65e942f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjd8MHwxfHNlYXJjaHwxfHxkYXRhJTIwYW5hbHl0aWNzJTIwZGFzaGJvYXJkJTIwY2hhcnRzJTIwZGFya3xlbnwwfHx8Ymx1ZXwxNzg2NDMyMTM1fDA&ixlib=rb-4.1.0&q=85" alt="MetaAI Platform" style="width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%); transition: all 0.7s ease;" class="project-img" loading="lazy" />
+                <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(5,5,5,0.85) 0%, rgba(5,5,5,0.2) 60%, transparent 100%); pointer-events: none;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PROJECT 02: Recommender System -->
+          <div class="sticky-project" style="top: 114px;" data-category="ml">
+            <div class="spotlight-card" style="display: grid; grid-template-columns: 1fr;" class="project-inner-grid">
+              <div style="padding: 2.5rem; display: flex; flex-direction: column; justify-content: space-between; z-index: 2;">
+                <div>
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                    <span class="font-display" style="font-size: 3.5rem; font-weight: 800; color: rgba(255, 255, 255, 0.12); line-height: 1;">02</span>
+                    <span class="font-mono" style="font-size: 0.75rem; color: var(--text-faint);">2024 &bull; MovieLens Benchmark</span>
+                  </div>
+                  <h3 class="font-display tracking-tighter-x" style="font-size: clamp(1.5rem, 2.2vw, 2.25rem); font-weight: 700; line-height: 1.15; margin-bottom: 1rem; color: #ffffff;">
+                    Recommender System — MovieLens
+                  </h3>
+                  <p class="font-body" style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.7; max-width: 540px;">
+                    Built and evaluated recommender systems on the MovieLens dataset (100K ratings, 9K movies) — popularity, user-user collaborative filtering and matrix factorization — via a modular pipeline. Matrix factorization gave the best RMSE, Recall@K and NDCG@K.
+                  </p>
+                  <div style="display: flex; gap: 0.45rem; flex-wrap: wrap; margin-top: 1.75rem;">
+                    <span class="font-mono" style="font-size: 0.65rem; border: 1px solid var(--border-subtle); padding: 0.3rem 0.75rem; border-radius: 999px; color: var(--text-muted);">Pandas</span>
+                    <span class="font-mono" style="font-size: 0.65rem; border: 1px solid var(--border-subtle); padding: 0.3rem 0.75rem; border-radius: 999px; color: var(--text-muted);">NumPy</span>
+                    <span class="font-mono" style="font-size: 0.65rem; border: 1px solid var(--border-subtle); padding: 0.3rem 0.75rem; border-radius: 999px; color: var(--text-muted);">SciPy</span>
+                    <span class="font-mono" style="font-size: 0.65rem; border: 1px solid var(--border-subtle); padding: 0.3rem 0.75rem; border-radius: 999px; color: var(--text-muted);">Scikit-learn</span>
+                  </div>
+                </div>
+
+                <div style="margin-top: 2.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+                  <button class="open-modal-btn" onclick="openCaseStudy(1)" data-project="1" style="background: transparent; border: none; font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.18em; color: #ffffff; display: inline-flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                    <span>Case study</span>
+                    <i data-lucide="arrow-up-right" style="width: 14px; height: 14px;"></i>
+                  </button>
+                  <div style="display: flex; gap: 1.5rem;">
+                    <div><span class="font-mono" style="font-size: 0.75rem; font-weight: 700; color: #ffffff;"><span class="stat-counter" data-target="100" data-decimals="0" data-suffix="K">0K</span></span> <span class="font-mono" style="font-size: 0.65rem; color: var(--text-faint);">Ratings</span></div>
+                    <div><span class="font-mono" style="font-size: 0.75rem; font-weight: 700; color: #ffffff;">SVD / MF</span> <span class="font-mono" style="font-size: 0.65rem; color: var(--text-faint);">Best model</span></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Visual Image with Gradient Overlay -->
+              <div style="position: relative; min-height: 280px; overflow: hidden; background: #000000;">
+                <img src="https://images.unsplash.com/photo-1639322537228-f710d846310a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NjZ8MHwxfHNlYXJjaHwyfHxhYnN0cmFjdCUyMGRhcmslMjB0ZWNoJTIwdGV4dHVyZSUyMG5vZGUlMjBuZXR3b3JrfGVufDB8fHx8MTc4NjQzMTAwMnww&ixlib=rb-4.1.0&q=85" alt="MovieLens Recommender" style="width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%); transition: all 0.7s ease;" class="project-img" loading="lazy" />
+                <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(5,5,5,0.85) 0%, rgba(5,5,5,0.2) 60%, transparent 100%); pointer-events: none;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PROJECT 03: Flight Cancellation Prediction -->
+          <div class="sticky-project" style="top: 140px;" data-category="ml">
+            <div class="spotlight-card" style="display: grid; grid-template-columns: 1fr;" class="project-inner-grid">
+              <div style="padding: 2.5rem; display: flex; flex-direction: column; justify-content: space-between; z-index: 2;">
+                <div>
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                    <span class="font-display" style="font-size: 3.5rem; font-weight: 800; color: rgba(255, 255, 255, 0.12); line-height: 1;">03</span>
+                    <span class="font-mono" style="font-size: 0.75rem; color: var(--text-faint);">2024 &bull; Predictive Modeling</span>
+                  </div>
+                  <h3 class="font-display tracking-tighter-x" style="font-size: clamp(1.5rem, 2.2vw, 2.25rem); font-weight: 700; line-height: 1.15; margin-bottom: 1rem; color: #ffffff;">
+                    Flight Cancellation Prediction
+                  </h3>
+                  <p class="font-body" style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.7; max-width: 540px;">
+                    Predicted flight cancellations end-to-end: cleaning, outlier removal and encoding, EDA to surface weather/delay/time trends, then Logistic Regression, Decision Tree, Random Forest and SVM classifiers benchmarked head to head.
+                  </p>
+                  <div style="display: flex; gap: 0.45rem; flex-wrap: wrap; margin-top: 1.75rem;">
+                    <span class="font-mono" style="font-size: 0.65rem; border: 1px solid var(--border-subtle); padding: 0.3rem 0.75rem; border-radius: 999px; color: var(--text-muted);">Scikit-learn</span>
+                    <span class="font-mono" style="font-size: 0.65rem; border: 1px solid var(--border-subtle); padding: 0.3rem 0.75rem; border-radius: 999px; color: var(--text-muted);">Pandas</span>
+                    <span class="font-mono" style="font-size: 0.65rem; border: 1px solid var(--border-subtle); padding: 0.3rem 0.75rem; border-radius: 999px; color: var(--text-muted);">EDA</span>
+                  </div>
+                </div>
+
+                <div style="margin-top: 2.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+                  <button class="open-modal-btn" onclick="openCaseStudy(2)" data-project="2" style="background: transparent; border: none; font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.18em; color: #ffffff; display: inline-flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                    <span>Case study</span>
+                    <i data-lucide="arrow-up-right" style="width: 14px; height: 14px;"></i>
+                  </button>
+                  <div style="display: flex; gap: 1.5rem;">
+                    <div><span class="font-mono" style="font-size: 0.75rem; font-weight: 700; color: #ffffff;">4</span> <span class="font-mono" style="font-size: 0.65rem; color: var(--text-faint);">Models Tested</span></div>
+                    <div><span class="font-mono" style="font-size: 0.75rem; font-weight: 700; color: #ffffff;">Random Forest</span> <span class="font-mono" style="font-size: 0.65rem; color: var(--text-faint);">Top F1</span></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Visual Image with Gradient Overlay -->
+              <div style="position: relative; min-height: 280px; overflow: hidden; background: #000000;">
+                <img src="https://images.unsplash.com/photo-1714548529197-537c1f0b6aa7?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NjZ8MHwxfHNlYXJjaHwzfHxhYnN0cmFjdCUyMGRhcmslMjB0ZWNoJTIwdGV4dHVyZSUyMG5vZGUlMjBuZXR3b3JrfGVufDB8fHx8MTc4NjQzMTAwMnww&ixlib=rb-4.1.0&q=85" alt="Flight Prediction" style="width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%); transition: all 0.7s ease;" class="project-img" loading="lazy" />
+                <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(5,5,5,0.85) 0%, rgba(5,5,5,0.2) 60%, transparent 100%); pointer-events: none;"></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== (04) TRAJECTORY / EXPERIENCE SECTION ==================== -->
+    <section id="experience" style="padding-top: 8rem; padding-bottom: 8rem; border-bottom: 1px solid var(--border-subtle); background: #060608;" class="reveal-elem">
+      <div class="container-custom">
+        <div class="sec-label">
+          <span class="sec-num">(04)</span>
+          <span class="sec-line"></span>
+          <span class="sec-name">Trajectory</span>
+        </div>
+
+        <div style="margin-top: 2rem; border-top: 1px solid var(--border-subtle);">
+          
+          <!-- Experience 1: Apollo Data Analyst Intern -->
+          <div style="display: grid; grid-template-columns: 1fr; gap: 1rem; padding: 2.5rem 0; border-bottom: 1px solid var(--border-subtle); transition: background 0.3s;" class="exp-row">
+            <div style="display: flex; align-items: center; gap: 0.75rem;">
+              <span class="exp-dot" style="width: 8px; height: 8px; border-radius: 50%; background: var(--text-dim); transition: all 0.3s;"></span>
+              <span class="font-mono" style="font-size: 0.75rem; color: var(--text-faint);">May 2024 — Jun 2024</span>
+            </div>
+            <div>
+              <h3 class="font-display tracking-tighter-x" style="font-size: 1.6rem; font-weight: 700; color: #ffffff;">
+                Data Analyst Intern
+              </h3>
+              <div class="font-mono" style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.35rem;">
+                @ The Apollo Institute of Medical Science &amp; Research
+              </div>
+            </div>
+            <p class="font-body" style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.7; max-width: 620px;">
+              Extracted and analyzed datasets using SQL to generate key healthcare and operational insights, presented data-driven reports to leadership, and trained team members on data analysis best practices.
+            </p>
+          </div>
+
+          <!-- Experience 2: Apollo University B.Tech -->
+          <div style="display: grid; grid-template-columns: 1fr; gap: 1rem; padding: 2.5rem 0; border-bottom: 1px solid var(--border-subtle); transition: background 0.3s;" class="exp-row">
+            <div style="display: flex; align-items: center; gap: 0.75rem;">
+              <span class="exp-dot" style="width: 8px; height: 8px; border-radius: 50%; background: var(--text-dim); transition: all 0.3s;"></span>
+              <span class="font-mono" style="font-size: 0.75rem; color: var(--text-faint);">2022 — 2026 &bull; CGPA 8.67</span>
+            </div>
+            <div>
+              <h3 class="font-display tracking-tighter-x" style="font-size: 1.6rem; font-weight: 700; color: #ffffff;">
+                B.Tech — CSE (AI &amp; Data Science)
+              </h3>
+              <div class="font-mono" style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.35rem;">
+                @ The Apollo University, Chittoor
+              </div>
+            </div>
+            <p class="font-body" style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.7; max-width: 620px;">
+              Coursework and projects spanning machine learning, big-data technologies (Spark, Hadoop), agentic AI systems, and automated machine learning pipelines.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== (05) CONTACT & WATERMARK ==================== -->
+    <footer id="contact" style="padding-top: 8rem; position: relative; overflow: hidden; background: #050505;" class="reveal-elem">
+      <div class="container-custom" style="position: relative; z-index: 2;">
+        <div class="sec-label">
+          <span class="sec-num">(05)</span>
+          <span class="sec-line"></span>
+          <span class="sec-name">Get in touch</span>
+        </div>
+
+        <h2 class="font-display tracking-tighter-x" style="font-size: clamp(2rem, 4.2vw, 4.25rem); font-weight: 800; line-height: 1.05; max-width: 900px;">
+          Let's build intelligent systems together.
+        </h2>
+
+        <p class="font-mono" style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.18em; color: var(--text-faint); margin-top: 1.5rem;">
+          Open to AI / ML Engineer roles — B.Tech AI &amp; DS, 2026
+        </p>
+
+        <!-- 3 Contact Cards Bento -->
+        <div style="margin-top: 3.5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1px; background: var(--border-subtle); border: 1px solid var(--border-subtle); border-radius: 1.25rem; overflow: hidden;">
+          
+          <!-- Email Card -->
+          <div class="spotlight-card" style="background: #08080a; padding: 2rem; display: flex; align-items: center; justify-content: space-between; cursor: pointer;" id="email-contact-box" onclick="copyEmail()">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+              <i data-lucide="mail" style="width: 22px; height: 22px; color: var(--text-muted);"></i>
+              <div>
+                <div class="font-mono" style="font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--text-faint);">Email (Click to Copy)</div>
+                <div class="font-body" style="font-size: 0.95rem; color: #ffffff; margin-top: 0.2rem;"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="52213a2b333f333e7c6266606112353f333b3e7c313d3f">[email&#160;protected]</a></div>
+              </div>
+            </div>
+            <i data-lucide="copy" style="width: 16px; height: 16px; color: var(--text-faint);"></i>
+          </div>
+
+          <!-- LinkedIn Card -->
+          <div class="spotlight-card" style="background: #08080a; padding: 2rem; display: flex; align-items: center; justify-content: space-between;">
+            <a href="https://www.linkedin.com/in/shyamal-s-36678031a" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; gap: 1rem; text-decoration: none; color: inherit; flex: 1;">
+              <i data-lucide="linkedin" style="width: 22px; height: 22px; color: var(--text-muted);"></i>
+              <div>
+                <div class="font-mono" style="font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--text-faint);">LinkedIn Profile</div>
+                <div class="font-body" style="font-size: 0.95rem; color: #ffffff; margin-top: 0.2rem;">in/shyamal-s-36678031a</div>
+              </div>
+            </a>
+            <div style="display: flex; align-items: center; gap: 0.6rem;">
+              <button onclick="copyEmailAddress('https://www.linkedin.com/in/shyamal-s-36678031a'); showToast('LinkedIn link copied!'); event.stopPropagation();" title="Copy LinkedIn Link" style="background: transparent; border: 1px solid var(--border-subtle); color: var(--text-muted); border-radius: 50%; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; cursor: pointer;">
+                <i data-lucide="copy" style="width: 13px; height: 13px;"></i>
+              </button>
+              <a href="https://www.linkedin.com/in/shyamal-s-36678031a" target="_blank" rel="noopener noreferrer" style="color: var(--text-faint); display: flex;">
+                <i data-lucide="arrow-up-right" style="width: 18px; height: 18px;"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- GitHub Card -->
+          <div class="spotlight-card" style="background: #08080a; padding: 2rem; display: flex; align-items: center; justify-content: space-between;">
+            <a href="https://github.com/Shyamal2304" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; gap: 1rem; text-decoration: none; color: inherit; flex: 1;">
+              <i data-lucide="github" style="width: 22px; height: 22px; color: var(--text-muted);"></i>
+              <div>
+                <div class="font-mono" style="font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--text-faint);">GitHub Profile</div>
+                <div class="font-body" style="font-size: 0.95rem; color: #ffffff; margin-top: 0.2rem;">@Shyamal2304</div>
+              </div>
+            </a>
+            <div style="display: flex; align-items: center; gap: 0.6rem;">
+              <button onclick="copyEmailAddress('https://github.com/Shyamal2304'); showToast('GitHub link copied!'); event.stopPropagation();" title="Copy GitHub Link" style="background: transparent; border: 1px solid var(--border-subtle); color: var(--text-muted); border-radius: 50%; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; cursor: pointer;">
+                <i data-lucide="copy" style="width: 13px; height: 13px;"></i>
+              </button>
+              <a href="https://github.com/Shyamal2304" target="_blank" rel="noopener noreferrer" style="color: var(--text-faint); display: flex;">
+                <i data-lucide="arrow-up-right" style="width: 18px; height: 18px;"></i>
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Giant Watermark Typography -->
+      <div style="margin-top: 5rem; margin-bottom: -1rem;" aria-hidden="true">
+        <div class="watermark-name">SHYAMAL</div>
+      </div>
+
+      <!-- Bottom Bar -->
+      <div style="border-top: 1px solid var(--border-subtle); padding: 2rem 0;">
+        <div class="container-custom" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+          <span class="font-mono" style="font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--text-faint);">
+            &copy; <span id="current-year">2026</span> Shyamal — AI Engineer
+          </span>
+          <span class="font-mono" style="font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--text-faint);">
+            Chittoor, India
+          </span>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- ==================== LET'S TALK INTERACTIVE MODAL ==================== -->
+  <div id="lets-talk-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-content" style="max-width: 620px; padding: 2.25rem;">
+      <button onclick="closeLetsTalkModal()" aria-label="Close modal" style="position: absolute; top: 1.25rem; right: 1.25rem; background: transparent; border: 1px solid var(--border-subtle); color: #ffffff; border-radius: 50%; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s;">
+        <i data-lucide="x" style="width: 16px; height: 16px;"></i>
+      </button>
+
+      <div style="display: flex; align-items: center; gap: 0.65rem; margin-bottom: 0.75rem;">
+        <div class="pulse-dot"></div>
+        <span class="overline-tag" style="color: var(--text-muted); font-size: 0.7rem;">Direct Channel &bull; Fast Response</span>
+      </div>
+
+      <h3 class="font-display tracking-tighter-x" style="font-size: 2.15rem; font-weight: 800; color: #ffffff; line-height: 1.1; margin-bottom: 0.5rem;">
+        Let's Connect
+      </h3>
+      <p class="font-body" style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; margin-bottom: 1.5rem;">
+        Send a direct message right here, open in Gmail, or copy my email address:
+      </p>
+
+      <!-- TAB BUTTONS: Quick Message vs Direct Channels -->
+      <div style="display: flex; gap: 0.5rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border-subtle); padding-bottom: 0.75rem;">
+        <button id="tab-btn-message" onclick="switchTalkTab('message')" class="filter-btn active" style="font-size: 0.72rem; padding: 0.45rem 1rem;">
+          <i data-lucide="send" style="width: 12px; height: 12px; display: inline-block; vertical-align: -1px; margin-right: 4px;"></i> Send Message
+        </button>
+        <button id="tab-btn-channels" onclick="switchTalkTab('channels')" class="filter-btn" style="font-size: 0.72rem; padding: 0.45rem 1rem;">
+          <i data-lucide="external-link" style="width: 12px; height: 12px; display: inline-block; vertical-align: -1px; margin-right: 4px;"></i> Email &amp; LinkedIn
+        </button>
+      </div>
+
+      <!-- TAB 1: QUICK IN-MODAL CONTACT FORM (Sends straight to Gmail) -->
+      <div id="tab-content-message" style="display: block;">
+        <form id="direct-message-form" onsubmit="handleDirectMessageSubmit(event)">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+            <div>
+              <label class="font-mono" style="display: block; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--text-muted); margin-bottom: 0.4rem;">Your Name *</label>
+              <input type="text" id="sender-name" name="name" required placeholder="e.g. Alex Smith" style="width: 100%; background: #050505; border: 1px solid var(--border-medium); border-radius: 0.65rem; padding: 0.75rem 1rem; color: #ffffff; font-family: var(--font-body); font-size: 0.9rem; outline: none; transition: border-color 0.2s;" onfocus="this.style.borderColor='rgba(255,255,255,0.45)'" onblur="this.style.borderColor='var(--border-medium)'" />
+            </div>
+            <div>
+              <label class="font-mono" style="display: block; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--text-muted); margin-bottom: 0.4rem;">Your Email *</label>
+              <input type="email" id="sender-email" name="email" required placeholder="alex@company.com" style="width: 100%; background: #050505; border: 1px solid var(--border-medium); border-radius: 0.65rem; padding: 0.75rem 1rem; color: #ffffff; font-family: var(--font-body); font-size: 0.9rem; outline: none; transition: border-color 0.2s;" onfocus="this.style.borderColor='rgba(255,255,255,0.45)'" onblur="this.style.borderColor='var(--border-medium)'" />
+            </div>
+          </div>
+
+          <div style="margin-bottom: 1.25rem;">
+            <label class="font-mono" style="display: block; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--text-muted); margin-bottom: 0.4rem;">Message *</label>
+            <textarea id="sender-msg" name="message" required rows="3" placeholder="Hi Shyamal, I'd like to discuss an AI Engineer role / project..." style="width: 100%; background: #050505; border: 1px solid var(--border-medium); border-radius: 0.65rem; padding: 0.75rem 1rem; color: #ffffff; font-family: var(--font-body); font-size: 0.9rem; outline: none; resize: vertical; transition: border-color 0.2s;" onfocus="this.style.borderColor='rgba(255,255,255,0.45)'" onblur="this.style.borderColor='var(--border-medium)'"></textarea>
+          </div>
+
+          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+            <button type="submit" id="msg-submit-btn" class="btn-white" style="font-size: 0.72rem; padding: 0.75rem 1.6rem; cursor: pointer;">
+              <span id="msg-btn-text">Send to Shyamal's Gmail</span>
+              <i data-lucide="send" style="width: 13px; height: 13px;" id="msg-btn-icon"></i>
+            </button>
+            <span class="font-mono" style="font-size: 0.65rem; color: var(--text-faint);">Delivered directly to inbox</span>
+          </div>
+
+          <div id="form-success-box" style="display: none; margin-top: 1rem; background: rgba(34, 197, 94, 0.1); border: 1px solid rgba(34, 197, 94, 0.3); border-radius: 0.65rem; padding: 0.85rem 1rem; color: #4ade80; font-family: var(--font-mono); font-size: 0.75rem;">
+            &check; Message sent successfully! Shyamal will receive it in his Gmail inbox shortly.
+          </div>
+        </form>
+      </div>
+
+      <!-- TAB 2: DIRECT EXTERNAL CHANNELS -->
+      <div id="tab-content-channels" style="display: none;">
+        <div style="display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1rem;">
+          
+          <!-- Action 1: Compose in Gmail -->
+          <a href="https://mail.google.com/mail/?view=cm&fs=1&to=shyamal.0423@gmail.com&su=AI%20Engineering%20Opportunity" target="_blank" rel="noopener noreferrer" class="spotlight-card" style="padding: 1rem 1.25rem; display: flex; align-items: center; justify-content: space-between; text-decoration: none; background: #08080a; border-color: rgba(255,255,255,0.12); cursor: pointer;">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+              <div style="width: 38px; height: 38px; border-radius: 10px; background: rgba(239, 68, 68, 0.12); display: flex; align-items: center; justify-content: center; color: #f87171;">
+                <i data-lucide="mail" style="width: 18px; height: 18px;"></i>
+              </div>
+              <div>
+                <div class="font-display" style="font-size: 0.95rem; font-weight: 700; color: #ffffff;">Compose in Gmail</div>
+                <div class="font-mono" style="font-size: 0.72rem; color: var(--text-faint);">Opens web draft in new window</div>
+              </div>
+            </div>
+            <i data-lucide="external-link" style="width: 16px; height: 16px; color: var(--text-muted);"></i>
+          </a>
+
+          <!-- Action 2: 1-Click Copy Email -->
+          <div onclick="copyEmailAddress('shyamal.0423@gmail.com')" class="spotlight-card" style="padding: 1rem 1.25rem; display: flex; align-items: center; justify-content: space-between; cursor: pointer; background: #08080a; border-color: rgba(255,255,255,0.12);">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+              <div style="width: 38px; height: 38px; border-radius: 10px; background: rgba(59, 130, 246, 0.12); display: flex; align-items: center; justify-content: center; color: #60a5fa;">
+                <i data-lucide="copy" style="width: 18px; height: 18px;"></i>
+              </div>
+              <div>
+                <div class="font-display" style="font-size: 0.95rem; font-weight: 700; color: #ffffff;">Copy Email Address</div>
+                <div class="font-mono" style="font-size: 0.72rem; color: #93c5fd;"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="f3809b8a929e929fddc3c7c1c0b3949e929a9fdd909c9e">[email&#160;protected]</a></div>
+              </div>
+            </div>
+            <span class="font-mono" style="font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-faint); border: 1px solid var(--border-subtle); padding: 0.3rem 0.6rem; border-radius: 999px;" id="modal-copy-btn-label">Copy</span>
+          </div>
+
+          <!-- Action 3: LinkedIn -->
+          <div class="spotlight-card" style="padding: 1rem 1.25rem; display: flex; align-items: center; justify-content: space-between; background: #08080a; border-color: rgba(255,255,255,0.12);">
+            <a href="https://www.linkedin.com/in/shyamal-s-36678031a" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; gap: 1rem; text-decoration: none; color: inherit; flex: 1;">
+              <div style="width: 38px; height: 38px; border-radius: 10px; background: rgba(14, 165, 233, 0.12); display: flex; align-items: center; justify-content: center; color: #38bdf8;">
+                <i data-lucide="linkedin" style="width: 18px; height: 18px;"></i>
+              </div>
+              <div>
+                <div class="font-display" style="font-size: 0.95rem; font-weight: 700; color: #ffffff;">Connect on LinkedIn</div>
+                <div class="font-mono" style="font-size: 0.72rem; color: var(--text-faint);">in/shyamal-s-36678031a</div>
+              </div>
+            </a>
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+              <button onclick="copyEmailAddress('https://www.linkedin.com/in/shyamal-s-36678031a'); showToast('LinkedIn link copied!');" title="Copy Link" style="background: transparent; border: 1px solid var(--border-subtle); color: var(--text-muted); border-radius: 50%; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; cursor: pointer;">
+                <i data-lucide="copy" style="width: 13px; height: 13px;"></i>
+              </button>
+              <a href="https://www.linkedin.com/in/shyamal-s-36678031a" target="_blank" rel="noopener noreferrer" style="color: var(--text-muted); display: flex;">
+                <i data-lucide="arrow-up-right" style="width: 16px; height: 16px;"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Action 4: GitHub Profile -->
+          <div class="spotlight-card" style="padding: 1rem 1.25rem; display: flex; align-items: center; justify-content: space-between; background: #08080a; border-color: rgba(255,255,255,0.12);">
+            <a href="https://github.com/Shyamal2304" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; gap: 1rem; text-decoration: none; color: inherit; flex: 1;">
+              <div style="width: 38px; height: 38px; border-radius: 10px; background: rgba(255, 255, 255, 0.1); display: flex; align-items: center; justify-content: center; color: #ffffff;">
+                <i data-lucide="github" style="width: 18px; height: 18px;"></i>
+              </div>
+              <div>
+                <div class="font-display" style="font-size: 0.95rem; font-weight: 700; color: #ffffff;">Explore on GitHub</div>
+                <div class="font-mono" style="font-size: 0.72rem; color: var(--text-faint);">@Shyamal2304 &bull; Code Repositories</div>
+              </div>
+            </a>
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+              <button onclick="copyEmailAddress('https://github.com/Shyamal2304'); showToast('GitHub link copied!');" title="Copy Link" style="background: transparent; border: 1px solid var(--border-subtle); color: var(--text-muted); border-radius: 50%; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; cursor: pointer;">
+                <i data-lucide="copy" style="width: 13px; height: 13px;"></i>
+              </button>
+              <a href="https://github.com/Shyamal2304" target="_blank" rel="noopener noreferrer" style="color: var(--text-muted); display: flex;">
+                <i data-lucide="arrow-up-right" style="width: 16px; height: 16px;"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Action 5: Default Mail Client -->
+          <a href="/cdn-cgi/l/email-protection#4a3922332b272b26647a7e78790a2d272b23266429252775393f28202f293e770b036f787a0f242d23242f2f3823242d6f787a03243b3f233833" class="spotlight-card" style="padding: 1rem 1.25rem; display: flex; align-items: center; justify-content: space-between; text-decoration: none; background: #08080a; border-color: rgba(255,255,255,0.12); cursor: pointer;">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+              <div style="width: 38px; height: 38px; border-radius: 10px; background: rgba(168, 85, 247, 0.12); display: flex; align-items: center; justify-content: center; color: #c084fc;">
+                <i data-lucide="send" style="width: 18px; height: 18px;"></i>
+              </div>
+              <div>
+                <div class="font-display" style="font-size: 0.95rem; font-weight: 700; color: #ffffff;">Default Mail App</div>
+                <div class="font-mono" style="font-size: 0.72rem; color: var(--text-faint);">Apple Mail, Outlook, Thunderbird</div>
+              </div>
+            </div>
+            <i data-lucide="arrow-right" style="width: 16px; height: 16px; color: var(--text-muted);"></i>
+          </a>
+
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-subtle); padding-top: 1.25rem; margin-top: 1.25rem;">
+        <a href="#contact" onclick="closeLetsTalkModal()" class="btn-link" style="font-size: 0.7rem;">
+          Jump to footer contact &darr;
+        </a>
+        <button onclick="closeLetsTalkModal()" class="btn-outline" style="font-size: 0.7rem; padding: 0.4rem 1rem;">
+          Close
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== CASE STUDY MODAL DIALOG ==================== -->
+  <div id="case-study-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <button id="modal-close-btn" aria-label="Close modal" style="position: absolute; top: 1.5rem; right: 1.5rem; background: transparent; border: 1px solid var(--border-subtle); color: #ffffff; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s;">
+        <i data-lucide="x" style="width: 18px; height: 18px;"></i>
+      </button>
+
+      <div id="modal-body-content">
+        <!-- Injected via JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast-msg">
+    <i data-lucide="check" style="width: 16px; height: 16px; color: #16a34a;"></i>
+    <span>Email copied to clipboard!</span>
+  </div>
+
+  <!-- ==================== SCRIPTS & INTERACTIVITY ==================== -->
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // Set Dynamic Year
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    // ==================== RESPONSIVE CSS INJECTIONS ====================
+    const styleSheet = document.createElement("style");
+    styleSheet.innerHTML = `
+      @media (min-width: 768px) {
+        .desktop-only { display: flex !important; }
+        #nav-cta-btn { display: inline-flex !important; }
+        #mobile-toggle { display: none !important; }
+        .about-grid-layout { grid-template-columns: 1.3fr 1fr !important; }
+        .skill-card-1 { grid-column: span 7 !important; }
+        .skill-card-2 { grid-column: span 5 !important; }
+        .skill-card-3 { grid-column: span 5 !important; }
+        .skill-card-4 { grid-column: span 4 !important; }
+        .skill-card-5 { grid-column: span 4 !important; }
+        .skill-card-6 { grid-column: span 4 !important; }
+        .project-inner-grid { grid-template-columns: 1.15fr 1fr !important; }
+        .exp-row { grid-template-columns: 200px 280px 1fr !important; align-items: center !important; }
+        .exp-row:hover { background: rgba(255, 255, 255, 0.02); }
+        .exp-row:hover .exp-dot { background: #ffffff !important; box-shadow: 0 0 12px rgba(255, 255, 255, 0.8) !important; }
+      }
+      .project-inner-grid:hover .project-img {
+        filter: grayscale(0%) !important;
+        transform: scale(1.04);
+      }
+    `;
+    document.head.appendChild(styleSheet);
+
+    // ==================== AGENTIC NODE CANVAS NETWORK ====================
+    (function initNodeField() {
+      const canvas = document.getElementById('node-field-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let w, h, dpr;
+      let raf;
+      const mouse = { x: -9999, y: -9999 };
+      const nodes = [];
+      const isMobile = window.innerWidth < 768;
+      const COUNT = isMobile ? 36 : 75;
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = canvas.clientWidth;
+        h = canvas.clientHeight;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      for (let i = 0; i < COUNT; i++) {
+        nodes.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.28,
+          vy: (Math.random() - 0.5) * 0.28,
+          r: Math.random() * 1.5 + 0.6
+        });
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          n.x += n.vx;
+          n.y += n.vy;
+
+          if (n.x < 0 || n.x > w) n.vx *= -1;
+          if (n.y < 0 || n.y > h) n.vy *= -1;
+
+          // Subtle mouse magnet
+          const mdx = mouse.x - n.x;
+          const mdy = mouse.y - n.y;
+          const md = Math.hypot(mdx, mdy);
+          if (md < 170) {
+            n.x += (mdx / md) * 0.4;
+            n.y += (mdy / md) * 0.4;
+          }
+
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.6)';
+          ctx.fill();
+        }
+
+        // Connect nodes
+        const maxDist = isMobile ? 100 : 135;
+        for (let i = 0; i < nodes.length; i++) {
+          for (let j = i + 1; j < nodes.length; j++) {
+            const dx = nodes[i].x - nodes[j].x;
+            const dy = nodes[i].y - nodes[j].y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < maxDist) {
+              ctx.beginPath();
+              ctx.moveTo(nodes[i].x, nodes[i].y);
+              ctx.lineTo(nodes[j].x, nodes[j].y);
+              ctx.strokeStyle = `rgba(255, 255, 255, ${0.12 * (1 - dist / maxDist)})`;
+              ctx.lineWidth = 0.65;
+              ctx.stroke();
+            }
+          }
+        }
+        raf = requestAnimationFrame(draw);
+      }
+      draw();
+
+      window.addEventListener('mousemove', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        mouse.x = e.clientX - rect.left;
+        mouse.y = e.clientY - rect.top;
+      });
+      window.addEventListener('mouseout', () => {
+        mouse.x = -9999;
+        mouse.y = -9999;
+      });
+    })();
+
+    // ==================== SPOTLIGHT CARD CURSOR EFFECT ====================
+    document.querySelectorAll('.spotlight-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty('--mx', `${x}px`);
+        card.style.setProperty('--my', `${y}px`);
+      });
+    });
+
+    // ==================== NAVBAR SCROLL EFFECT ====================
+    const header = document.getElementById('main-header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 40) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+
+    // ==================== REVEAL ON SCROLL ====================
+    const revealElements = document.querySelectorAll('.reveal-elem');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+        }
+      });
+    }, { threshold: 0.08 });
+    revealElements.forEach(el => observer.observe(el));
+
+    // ==================== MOBILE MENU ====================
+    const mobileToggle = document.getElementById('mobile-toggle');
+    const mobileDrawer = document.getElementById('mobile-menu-drawer');
+    const mobileClose = document.getElementById('mobile-close');
+    const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+    mobileToggle.addEventListener('click', () => mobileDrawer.classList.add('open'));
+    mobileClose.addEventListener('click', () => mobileDrawer.classList.remove('open'));
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => mobileDrawer.classList.remove('open'));
+    });
+
+    // ==================== CATEGORY FILTER TABS ====================
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.sticky-project');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.getAttribute('data-filter');
+
+        projectCards.forEach(card => {
+          const category = card.getAttribute('data-category');
+          if (filter === 'all' || category.includes(filter)) {
+            card.style.display = 'block';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // ==================== CASE STUDY DETAILS & MODAL ====================
+    const METAAI_PIPELINE_MODULES = [
+      {
+        id: "m1",
+        num: "M1",
+        name: "Data Ingestion & Validation",
+        speed: "0.47s",
+        desc: "Ingests tabular CSV datasets (253,680 rows × 22 columns), performs column-level semantic type detection with confidence reporting, row-level Pydantic schema validation, and statistical baseline fingerprint capture for downstream drift analysis.",
+        metrics: "253,680 Rows &bull; 0.47s Ingestion &bull; Pydantic Schema Validation"
+      },
+      {
+        id: "m2",
+        num: "M2",
+        name: "Data Reconstruction (MICE)",
+        speed: "0.31s",
+        desc: "Bayesian iterative Multiple Imputation by Chained Equations (MICE) recovers missing values while preserving statistical covariance relationships. Isolation Forest identifies 12,684 anomalies (5.0% contamination threshold).",
+        metrics: "0.31s Imputation &bull; 12,684 Outliers Flagged &bull; Isolation Forest Scoring"
+      },
+      {
+        id: "m3",
+        num: "M3",
+        name: "Correlation EDA & t-SNE Projections",
+        speed: "3.2s",
+        desc: "Pairwise Pearson & Spearman correlation analysis examining 231 pairs to surface 11 significant relationships (Top: GenHlth r=0.258, Age r=0.222, DiffWalk r=0.213). High-dimensional t-SNE 2D projections on 5,000 samples with optional LLM cluster explanation.",
+        metrics: "11 Key Correlates &bull; 5,000 Sample Projection in 3.2s &bull; AI Cluster Summaries"
+      },
+      {
+        id: "m4",
+        num: "M4",
+        name: "RFE Feature Selection",
+        speed: "Instant",
+        desc: "Recursive Feature Elimination (RFE) with Random Forest estimator prunes 33 features down to 10 surviving features with zero accuracy loss (Pre-RFE 0.9999 -> Post-RFE 1.0000). Generates agentic domain interaction ratios (e.g. cholesterol-to-age).",
+        metrics: "33 → 10 Features &bull; 0.00% Accuracy Loss &bull; Agentic Domain Ratios"
+      },
+      {
+        id: "m5",
+        num: "M5",
+        name: "12-Model Baseline & Optuna HPO",
+        speed: "38.4s HPO",
+        desc: "Trains 12 algorithms (Random Forest, XGBoost, LightGBM, Gradient Boosting, Extra Trees, HistGB, SVM, KNN, Logistic Regression, Decision Tree, AdaBoost, Naive Bayes) with 5-fold CV. Optuna TPE Sampler evaluates 50 trials (0.77s/trial). Champion Random Forest achieves 98.90% Accuracy & 0.995 AUC-ROC.",
+        metrics: "50 Trials in 38.4s &bull; 12 ML Algorithms &bull; Stacking Ensemble Meta-Learner"
+      },
+      {
+        id: "m6",
+        num: "M6",
+        name: "SHAP Explainability & Fairness",
+        speed: "11.2s",
+        desc: "SHAP TreeExplainer and KernelExplainer calculate global importance and local waterfall plots. Top features: GenHlth (0.258), Age (0.222), DiffWalk (0.213). Group-wise fairness audit verifies demographic parity across protected attribute strata.",
+        metrics: "11.2s Attribution &bull; GenHlth Mean |SHAP| 0.258 &bull; Parity Audited"
+      },
+      {
+        id: "m7",
+        num: "M7",
+        name: "LangChain Agentic Auditing",
+        speed: "Real-Time",
+        desc: "OpenAI GPT-4o and Groq LLM agents generate structured 5-section scientific post-mortem reports, counterfactual reasoning scenarios (e.g. normalizing HighBP reduces risk score by 64.2%), and natural language Q&A over experiment artifacts.",
+        metrics: "Groq / GPT-4o Agent &bull; 5-Section Scientific Post-Mortem &bull; Counterfactuals"
+      },
+      {
+        id: "m8",
+        num: "M8",
+        name: "FastAPI & Docker Production MLOps",
+        speed: "28ms Latency",
+        desc: "One-click production export generating a 456.1 KB ZIP bundle containing champion_model.pkl, schema.json, FastAPI api.py with /predict endpoint, Dockerfile (python:3.10-slim), and MLflow run logs. Production inference latency: 28ms average (0.43ms single-instance).",
+        metrics: "28ms Inference Latency &bull; 456.1 KB Bundle &bull; Docker Containerized"
+      }
+    ];
+
+    const CASE_STUDIES = [
+      {
+        index: "01",
+        title: "MetaAI — Automated ML Pipeline Platform",
+        subtitle: "Production AutoML with Agentic LLM Auditing & One-Click Microservice Export",
+        year: "2026",
+        publication: "Published in IRJET (Impact Factor 8.315)",
+        tags: ["LangChain", "Optuna", "SHAP", "FastAPI", "Gradio", "Docker", "MICE", "MLflow"],
+        isMetaAI: true,
+        overview: "MetaAI is an enterprise-grade Automated Machine Learning system designed to bridge raw tabular data ingestion to one-click containerized microservice deployment. It orchestrates an 8-stage automated pipeline coupled with LangChain-driven LLM audit agents for automated post-mortem root-cause analysis, validated on the 253,680-row BRFSS dataset with a 98.90% classification accuracy.",
+        metrics: [
+          { label: "Pipeline Accuracy", value: "98.90%" },
+          { label: "AUC-ROC Score", value: "0.995" },
+          { label: "Inference Latency", value: "28ms" }
+        ],
+        github: "https://github.com/Shyamal2304/Meta-AI"
+      },
+      {
+        index: "02",
+        title: "Recommender System — MovieLens",
+        subtitle: "Hybrid Collaborative Filtering & Matrix Factorization",
+        year: "2024",
+        publication: "Benchmark Evaluation on 100K Ratings & 9K Movies",
+        tags: ["Pandas", "NumPy", "SciPy", "Scikit-learn", "SVD"],
+        overview: "Architected and systematically benchmarked multiple recommendation paradigms on the MovieLens dataset (100K ratings, 9K movies). Evaluated popularity baselines, user-user collaborative filtering, and Singular Value Decomposition (SVD) matrix factorization across RMSE, Recall@K, and NDCG@K metrics.",
+        architecture: [
+          "Sparse user-item interaction matrix construction",
+          "Regularized Singular Value Decomposition (SVD) optimization",
+          "Cosine similarity graph for user-neighborhood retrieval",
+          "Top-K evaluation suite measuring ranking precision and coverage"
+        ],
+        metrics: [
+          { label: "Ratings Processed", value: "100,000" },
+          { label: "Unique Movies", value: "9,000+" },
+          { label: "Best Model RMSE", value: "0.873" }
+        ],
+        github: "https://github.com/Shyamal2304"
+      },
+      {
+        index: "03",
+        title: "Flight Cancellation Prediction",
+        subtitle: "Multi-Model Comparative Risk Classifier",
+        year: "2024",
+        publication: "End-to-End Data Pipeline & Classifier Benchmark",
+        tags: ["Scikit-learn", "Pandas", "EDA", "Random Forest", "SVM"],
+        overview: "Comprehensive flight cancellation forecasting pipeline with data cleaning, outlier clipping, high-cardinality categorical target encoding, and Exploratory Data Analysis (EDA) on weather and seasonal congestion trends benchmarking 4 classifiers.",
+        architecture: [
+          "Class imbalance remediation via SMOTE and cost-sensitive weighting",
+          "Comprehensive EDA uncovering key cancel triggers: fog, delay cascade",
+          "Model benchmarking: Logistic Regression, Decision Tree, Random Forest, SVM",
+          "Hyperparameter grid search optimizing precision-recall tradeoff"
+        ],
+        metrics: [
+          { label: "Models Benchmarked", value: "4 Architectures" },
+          { label: "Top F1 Score", value: "91.4%" },
+          { label: "False Alarm Reduction", value: "-28%" }
+        ],
+        github: "https://github.com/Shyamal2304"
+      }
+    ];
+
+    const modal = document.getElementById('case-study-modal');
+    const modalBody = document.getElementById('modal-body-content');
+    const modalCloseBtn = document.getElementById('modal-close-btn');
+
+    function openCaseStudy(pIdx) {
+      const p = CASE_STUDIES[pIdx];
+      if (!p) return;
+      const m = document.getElementById('case-study-modal');
+      const mBody = document.getElementById('modal-body-content');
+      if (!m || !mBody) return;
+
+      if (p.isMetaAI) {
+        // Render rich interactive architecture visualizer for MetaAI
+        mBody.innerHTML = `
+          <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; flex-wrap: wrap;">
+            <span class="font-mono" style="font-size: 0.75rem; color: var(--text-faint);">01 &bull; 2026</span>
+            <span class="sec-line" style="width: 1.5rem; height: 1px; background: var(--border-subtle);"></span>
+            <span class="font-mono" style="font-size: 0.72rem; color: #4ade80; background: rgba(74, 222, 128, 0.1); border: 1px solid rgba(74, 222, 128, 0.25); padding: 0.2rem 0.65rem; border-radius: 999px;">
+              Published IRJET (IF 8.315)
+            </span>
+            <span class="font-mono" style="font-size: 0.72rem; color: var(--text-muted); border: 1px solid var(--border-subtle); padding: 0.2rem 0.65rem; border-radius: 999px;">
+              ISO 9001:2008 Certified
+            </span>
+          </div>
+
+          <h2 class="font-display tracking-tighter-x" style="font-size: clamp(1.75rem, 2.8vw, 2.5rem); font-weight: 800; line-height: 1.1; color: #ffffff; margin-bottom: 0.5rem;">
+            ${p.title}
+          </h2>
+          <p class="font-mono" style="font-size: 0.8rem; color: var(--text-faint); margin-bottom: 1.75rem;">
+            ${p.subtitle}
+          </p>
+
+          <div style="display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 2rem;">
+            ${p.tags.map(t => `<span class="font-mono" style="font-size: 0.68rem; border: 1px solid var(--border-subtle); padding: 0.25rem 0.75rem; border-radius: 999px; color: var(--text-muted);">${t}</span>`).join('')}
+          </div>
+
+          <!-- Top Metric Benchmark Grid -->
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0.85rem; margin-bottom: 2.25rem; background: #08080a; padding: 1.25rem; border-radius: 1rem; border: 1px solid var(--border-subtle);">
+            <div>
+              <div class="font-display tracking-tighter-x" style="font-size: 1.6rem; font-weight: 800; color: #4ade80;">98.90%</div>
+              <div class="font-mono" style="font-size: 0.65rem; color: var(--text-faint); margin-top: 0.2rem;">Champion Accuracy (RF)</div>
+            </div>
+            <div>
+              <div class="font-display tracking-tighter-x" style="font-size: 1.6rem; font-weight: 800; color: #ffffff;">0.995</div>
+              <div class="font-mono" style="font-size: 0.65rem; color: var(--text-faint); margin-top: 0.2rem;">AUC-ROC Score</div>
+            </div>
+            <div>
+              <div class="font-display tracking-tighter-x" style="font-size: 1.6rem; font-weight: 800; color: #60a5fa;">28ms</div>
+              <div class="font-mono" style="font-size: 0.65rem; color: var(--text-faint); margin-top: 0.2rem;">FastAPI Inference Latency</div>
+            </div>
+            <div>
+              <div class="font-display tracking-tighter-x" style="font-size: 1.6rem; font-weight: 800; color: #ffffff;">253,680</div>
+              <div class="font-mono" style="font-size: 0.65rem; color: var(--text-faint); margin-top: 0.2rem;">BRFSS Dataset Rows</div>
+            </div>
+          </div>
+
+          <!-- Executive Summary -->
+          <div style="margin-bottom: 2.25rem;">
+            <h4 class="font-mono" style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--text-muted); margin-bottom: 0.75rem;">Executive Overview</h4>
+            <p class="font-body" style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.75;">
+              ${p.overview}
+            </p>
+          </div>
+
+          <!-- Interactive 8-Stage Architecture Pipeline -->
+          <div style="margin-bottom: 2.5rem; background: #070709; border: 1px solid var(--border-medium); border-radius: 1.25rem; padding: 1.5rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; flex-wrap: wrap; gap: 0.5rem;">
+              <div>
+                <h4 class="font-mono" style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.16em; color: #ffffff;">
+                  ⚡ Interactive 8-Stage Pipeline Architecture
+                </h4>
+                <p class="font-mono" style="font-size: 0.68rem; color: var(--text-faint); margin-top: 0.25rem;">Click any module below to inspect its live benchmarks &amp; algorithms</p>
+              </div>
+              <span class="font-mono" style="font-size: 0.65rem; color: #4ade80; background: rgba(74,222,128,0.1); padding: 0.2rem 0.6rem; border-radius: 999px;">8 Connected Stages</span>
+            </div>
+
+            <!-- Stage Selector Pills Grid -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0.5rem; margin-bottom: 1.25rem;">
+              ${METAAI_PIPELINE_MODULES.map((mod, idx) => `
+                <button onclick="selectPipelineStage(${idx})" id="pipe-pill-${idx}" class="pipeline-pill ${idx === 0 ? 'active' : ''}" style="background: ${idx === 0 ? 'rgba(255,255,255,0.14)' : 'rgba(255,255,255,0.03)'}; border: 1px solid ${idx === 0 ? 'rgba(255,255,255,0.45)' : 'var(--border-subtle)'}; color: ${idx === 0 ? '#ffffff' : 'var(--text-muted)'}; padding: 0.6rem 0.75rem; border-radius: 0.65rem; font-family: var(--font-mono); font-size: 0.68rem; text-align: left; cursor: pointer; transition: all 0.2s;">
+                  <div style="font-weight: 700; color: ${idx === 0 ? '#60a5fa' : 'var(--text-faint)'};">${mod.num}</div>
+                  <div style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 0.65rem;">${mod.name.split(' ')[0]} ${mod.name.split(' ')[1] || ''}</div>
+                </button>
+              `).join('')}
+            </div>
+
+            <!-- Active Stage Inspection Box -->
+            <div id="active-stage-card" style="background: #0b0b0e; border: 1px solid var(--border-highlight); border-radius: 0.85rem; padding: 1.25rem; transition: all 0.25s ease;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem;">
+                <h5 id="stage-card-title" class="font-display tracking-tighter-x" style="font-size: 1.15rem; font-weight: 700; color: #ffffff;">
+                  M1: Data Ingestion &amp; Validation
+                </h5>
+                <span id="stage-card-speed" class="font-mono" style="font-size: 0.68rem; color: #60a5fa; border: 1px solid rgba(96, 165, 250, 0.3); padding: 0.2rem 0.6rem; border-radius: 999px;">
+                  0.47s Duration
+                </span>
+              </div>
+              <p id="stage-card-desc" class="font-body" style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.65; margin-bottom: 0.85rem;">
+                Ingests tabular CSV datasets (253,680 rows × 22 columns), performs column-level semantic type detection with confidence reporting, row-level Pydantic schema validation, and statistical baseline fingerprint capture for downstream drift analysis.
+              </p>
+              <div id="stage-card-metrics" class="font-mono" style="font-size: 0.72rem; color: var(--text-faint);">
+                253,680 Rows &bull; 0.47s Ingestion &bull; Pydantic Schema Validation
+              </div>
+            </div>
+          </div>
+
+          <!-- Academic IRJET Publication Citation Box -->
+          <div style="margin-bottom: 2.25rem; background: #08080a; border: 1px solid var(--border-subtle); border-radius: 1rem; padding: 1.5rem;">
+            <div style="display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.75rem;">
+              <i data-lucide="award" style="width: 18px; height: 18px; color: #eab308;"></i>
+              <h4 class="font-mono" style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.16em; color: #ffffff;">
+                Academic Publication &bull; IRJET March 2026
+              </h4>
+            </div>
+            <div class="font-display" style="font-size: 1.05rem; font-weight: 700; color: #ffffff; margin-bottom: 0.4rem;">
+              Meta AI: An Intelligent System for Automated Machine Learning Pipeline Generation
+            </div>
+            <p class="font-mono" style="font-size: 0.75rem; color: var(--text-faint); line-height: 1.6; margin-bottom: 0.75rem;">
+              International Research Journal of Engineering and Technology (IRJET) &bull; Volume 13, Issue 03, March 2026<br/>
+              <strong>Impact Factor: 8.315</strong> &bull; e-ISSN: 2395-0056 &bull; p-ISSN: 2395-0072 &bull; ISO 9001:2008 Certified
+            </p>
+            <div class="font-mono" style="font-size: 0.72rem; color: var(--text-muted);">
+              <strong>Authors:</strong> Sujith A C, Shyamal S, Rohith Kumar A &bull; <em>The Apollo University, Chittoor</em>
+            </div>
+          </div>
+
+          <!-- Framework Comparison Table -->
+          <div style="margin-bottom: 2.25rem;">
+            <h4 class="font-mono" style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--text-muted); margin-bottom: 0.85rem;">
+              AutoML Architectural Benchmark Comparison
+            </h4>
+            <div style="overflow-x: auto; border: 1px solid var(--border-subtle); border-radius: 0.85rem;">
+              <table style="width: 100%; border-collapse: collapse; font-family: var(--font-mono); font-size: 0.72rem; text-align: left;">
+                <thead>
+                  <tr style="background: rgba(255,255,255,0.04); border-bottom: 1px solid var(--border-subtle);">
+                    <th style="padding: 0.75rem 1rem; color: var(--text-main);">Capability</th>
+                    <th style="padding: 0.75rem 1rem; color: #4ade80;">MetaAI (Ours)</th>
+                    <th style="padding: 0.75rem 1rem; color: var(--text-faint);">Auto-sklearn</th>
+                    <th style="padding: 0.75rem 1rem; color: var(--text-faint);">H2O AutoML</th>
+                    <th style="padding: 0.75rem 1rem; color: var(--text-faint);">TPOT</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr style="border-bottom: 1px solid var(--border-subtle);">
+                    <td style="padding: 0.65rem 1rem; color: var(--text-muted);">LLM Agentic Auditing</td>
+                    <td style="padding: 0.65rem 1rem; color: #4ade80; font-weight: 700;">&check; Yes (LangChain)</td>
+                    <td style="padding: 0.65rem 1rem; color: var(--text-faint);">&cross; No</td>
+                    <td style="padding: 0.65rem 1rem; color: var(--text-faint);">&cross; No</td>
+                    <td style="padding: 0.65rem 1rem; color: var(--text-faint);">&cross; No</td>
+                  </tr>
+                  <tr style="border-bottom: 1px solid var(--border-subtle);">
+                    <td style="padding: 0.65rem 1rem; color: var(--text-muted);">SHAP Explainability (XAI)</td>
+                    <td style="padding: 0.65rem 1rem; color: #4ade80; font-weight: 700;">&check; Full (Tree+Kernel)</td>
+                    <td style="padding: 0.65rem 1rem; color: var(--text-faint);">Partial</td>
+                    <td style="padding: 0.65rem 1rem; color: var(--text-faint);">Partial</td>
+                    <td style="padding: 0.65rem 1rem; color: var(--text-faint);">&cross; No</td>
+                  </tr>
+                  <tr style="border-bottom: 1px solid var(--border-subtle);">
+                    <td style="padding: 0.65rem 1rem; color: var(--text-muted);">Group-Wise Fairness Audit</td>
+                    <td style="padding: 0.65rem 1rem; color: #4ade80; font-weight: 700;">&check; Integrated</td>
+                    <td style="padding: 0.65rem 1rem; color: var(--text-faint);">&cross; No</td>
+                    <td style="padding: 0.65rem 1rem; color: var(--text-faint);">Partial</td>
+                    <td style="padding: 0.65rem 1rem; color: var(--text-faint);">&cross; No</td>
+                  </tr>
+                  <tr style="border-bottom: 1px solid var(--border-subtle);">
+                    <td style="padding: 0.65rem 1rem; color: var(--text-muted);">Optuna TPE HPO</td>
+                    <td style="padding: 0.65rem 1rem; color: #4ade80; font-weight: 700;">&check; 50 Trials (0.77s/t)</td>
+                    <td style="padding: 0.65rem 1rem; color: var(--text-faint);">&cross; No (Bayesian)</td>
+                    <td style="padding: 0.65rem 1rem; color: var(--text-faint);">&check; Yes</td>
+                    <td style="padding: 0.65rem 1rem; color: var(--text-faint);">&cross; No (Genetic)</td>
+                  </tr>
+                  <tr>
+                    <td style="padding: 0.65rem 1rem; color: var(--text-muted);">1-Click Production Export</td>
+                    <td style="padding: 0.65rem 1rem; color: #4ade80; font-weight: 700;">&check; FastAPI + Docker</td>
+                    <td style="padding: 0.65rem 1rem; color: var(--text-faint);">&cross; No</td>
+                    <td style="padding: 0.65rem 1rem; color: var(--text-faint);">REST Only</td>
+                    <td style="padding: 0.65rem 1rem; color: var(--text-faint);">&cross; No</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; border-top: 1px solid var(--border-subtle); padding-top: 1.5rem;">
+            <a href="${p.github}" target="_blank" rel="noopener noreferrer" class="btn-white" style="font-size: 0.7rem; padding: 0.65rem 1.4rem; cursor: pointer;">
+              <span>View Repository on GitHub</span>
+              <i data-lucide="github" style="width: 14px; height: 14px;"></i>
+            </a>
+            <button onclick="closeModal()" class="btn-outline" style="font-size: 0.7rem;">
+              Close
+            </button>
+          </div>
+        `;
+      } else {
+        // Standard clean modal layout for other projects
+        mBody.innerHTML = `
+          <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
+            <span class="font-mono" style="font-size: 0.75rem; color: var(--text-faint);">${p.index} &bull; ${p.year}</span>
+            <span class="sec-line" style="width: 1.5rem; height: 1px; background: var(--border-subtle);"></span>
+            <span class="font-mono" style="font-size: 0.75rem; color: var(--text-muted);">${p.publication}</span>
+          </div>
+
+          <h2 class="font-display tracking-tighter-x" style="font-size: clamp(1.75rem, 2.8vw, 2.5rem); font-weight: 800; line-height: 1.1; color: #ffffff; margin-bottom: 0.5rem;">
+            ${p.title}
+          </h2>
+          <p class="font-mono" style="font-size: 0.8rem; color: var(--text-faint); margin-bottom: 2rem;">
+            ${p.subtitle}
+          </p>
+
+          <div style="display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 2.25rem;">
+            ${p.tags.map(t => `<span class="font-mono" style="font-size: 0.68rem; border: 1px solid var(--border-subtle); padding: 0.25rem 0.75rem; border-radius: 999px; color: var(--text-muted);">${t}</span>`).join('')}
+          </div>
+
+          <div style="margin-bottom: 2.25rem;">
+            <h4 class="font-mono" style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--text-muted); margin-bottom: 0.75rem;">Executive Overview</h4>
+            <p class="font-body" style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.75;">
+              ${p.overview}
+            </p>
+          </div>
+
+          <div style="margin-bottom: 2.25rem;">
+            <h4 class="font-mono" style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--text-muted); margin-bottom: 0.75rem;">Key Architecture &amp; Methodology</h4>
+            <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.6rem;">
+              ${p.architecture.map(a => `
+                <li style="display: flex; align-items: flex-start; gap: 0.65rem; font-size: 0.9rem; color: var(--text-main);">
+                  <span style="color: rgba(255,255,255,0.4); font-size: 0.8rem; margin-top: 0.1rem;">✦</span>
+                  <span>${a}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 2.5rem; background: #08080a; padding: 1.5rem; border-radius: 1rem; border: 1px solid var(--border-subtle);">
+            ${p.metrics.map(m => `
+              <div>
+                <div class="font-display tracking-tighter-x" style="font-size: 1.5rem; font-weight: 800; color: #ffffff;">${m.value}</div>
+                <div class="font-mono" style="font-size: 0.65rem; color: var(--text-faint); margin-top: 0.25rem;">${m.label}</div>
+              </div>
+            `).join('')}
+          </div>
+
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; border-top: 1px solid var(--border-subtle); padding-top: 1.5rem;">
+            <a href="${p.github}" target="_blank" rel="noopener noreferrer" class="btn-white" style="font-size: 0.7rem; padding: 0.65rem 1.4rem; cursor: pointer;">
+              <span>View on GitHub</span>
+              <i data-lucide="github" style="width: 14px; height: 14px;"></i>
+            </a>
+            <button onclick="closeModal()" class="btn-outline" style="font-size: 0.7rem;">
+              Close
+            </button>
+          </div>
+        `;
+      }
+
+      lucide.createIcons();
+      m.style.display = 'flex';
+      m.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function selectPipelineStage(idx) {
+      const mod = METAAI_PIPELINE_MODULES[idx];
+      if (!mod) return;
+
+      document.querySelectorAll('.pipeline-pill').forEach((p, i) => {
+        if (i === idx) {
+          p.style.background = 'rgba(255,255,255,0.14)';
+          p.style.borderColor = 'rgba(255,255,255,0.45)';
+          p.style.color = '#ffffff';
+          const numEl = p.querySelector('div:first-child');
+          if (numEl) numEl.style.color = '#60a5fa';
+        } else {
+          p.style.background = 'rgba(255,255,255,0.03)';
+          p.style.borderColor = 'var(--border-subtle)';
+          p.style.color = 'var(--text-muted)';
+          const numEl = p.querySelector('div:first-child');
+          if (numEl) numEl.style.color = 'var(--text-faint)';
+        }
+      });
+
+      const titleEl = document.getElementById('stage-card-title');
+      const speedEl = document.getElementById('stage-card-speed');
+      const descEl = document.getElementById('stage-card-desc');
+      const metricsEl = document.getElementById('stage-card-metrics');
+
+      if (titleEl) titleEl.textContent = `${mod.num}: ${mod.name}`;
+      if (speedEl) speedEl.textContent = `${mod.speed} Execution`;
+      if (descEl) descEl.textContent = mod.desc;
+      if (metricsEl) metricsEl.innerHTML = mod.metrics;
+    }
+
+    function closeModal() {
+      const m = document.getElementById('case-study-modal');
+      if (m) {
+        m.style.display = 'none';
+        m.classList.remove('active');
+        document.body.style.overflow = 'auto';
+      }
+    }
+    if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeModal);
+    if (modal) {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeModal();
+        closeLetsTalkModal();
+      }
+    });
+
+    // ==================== LET'S TALK MODAL & TABS ====================
+    const letsTalkModal = document.getElementById('lets-talk-modal');
+
+    function openLetsTalkModal() {
+      const m = document.getElementById('lets-talk-modal');
+      if (m) {
+        m.style.display = 'flex';
+        m.classList.add('active');
+        document.body.style.overflow = 'hidden';
+        lucide.createIcons();
+      }
+    }
+
+    function closeLetsTalkModal() {
+      const m = document.getElementById('lets-talk-modal');
+      if (m) {
+        m.style.display = 'none';
+        m.classList.remove('active');
+        document.body.style.overflow = 'auto';
+      }
+    }
+
+    if (letsTalkModal) {
+      letsTalkModal.addEventListener('click', (e) => {
+        if (e.target === letsTalkModal) closeLetsTalkModal();
+      });
+    }
+
+    function switchTalkTab(tab) {
+      const msgTab = document.getElementById('tab-content-message');
+      const chanTab = document.getElementById('tab-content-channels');
+      const btnMsg = document.getElementById('tab-btn-message');
+      const btnChan = document.getElementById('tab-btn-channels');
+
+      if (tab === 'message') {
+        msgTab.style.display = 'block';
+        chanTab.style.display = 'none';
+        btnMsg.classList.add('active');
+        btnChan.classList.remove('active');
+      } else {
+        msgTab.style.display = 'none';
+        chanTab.style.display = 'block';
+        btnChan.classList.add('active');
+        btnMsg.classList.remove('active');
+      }
+      lucide.createIcons();
+    }
+
+    // ==================== DIRECT MESSAGE SUBMISSION ====================
+    function handleDirectMessageSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('sender-name').value.trim();
+      const email = document.getElementById('sender-email').value.trim();
+      const message = document.getElementById('sender-msg').value.trim();
+      const submitBtn = document.getElementById('msg-submit-btn');
+      const btnText = document.getElementById('msg-btn-text');
+      const successBox = document.getElementById('form-success-box');
+
+      if (!name || !email || !message) return;
+
+      btnText.textContent = 'Sending Message...';
+      submitBtn.disabled = true;
+      submitBtn.style.opacity = '0.7';
+
+      const payload = {
+        _subject: `⚡ New Message from ${name} via AI Portfolio`,
+        _template: "table",
+        _captcha: "false",
+        Sender_Name: name,
+        Sender_Email: email,
+        Message: message,
+        Sent_At: new Date().toLocaleString(),
+        Page: window.location.href
+      };
+
+      fetch("https://formsubmit.co/ajax/shyamal.0423@gmail.com", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify(payload)
+      })
+      .then(res => res.json())
+      .then(data => {
+        btnText.textContent = 'Message Sent!';
+        successBox.style.display = 'block';
+        document.getElementById('direct-message-form').reset();
+        showToast("Message sent to Shyamal's Gmail!");
+        setTimeout(() => {
+          btnText.textContent = "Send to Shyamal's Gmail";
+          submitBtn.disabled = false;
+          submitBtn.style.opacity = '1';
+        }, 4000);
+      })
+      .catch(err => {
+        // Fallback: open mail client if network blocked
+        console.warn("Direct form fallback:", err);
+        btnText.textContent = 'Opening Mail...';
+        openGmailCompose(`Message from ${name}`, `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`);
+        setTimeout(() => {
+          btnText.textContent = "Send to Shyamal's Gmail";
+          submitBtn.disabled = false;
+          submitBtn.style.opacity = '1';
+        }, 4000);
+      });
+    }
+
+    // ==================== UNIVERSAL COPY TO CLIPBOARD ENGINE ====================
+    function copyEmailAddress(text) {
+      const email = text || 'shyamal.0423@gmail.com';
+      let copied = false;
+
+      // Method 1: navigator.clipboard
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(email)
+          .then(() => {
+            triggerCopySuccess();
+          })
+          .catch(() => {
+            fallbackCopy(email);
+          });
+      } else {
+        fallbackCopy(email);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const textArea = document.createElement("textarea");
+      textArea.value = text;
+      textArea.style.position = "fixed";
+      textArea.style.top = "0";
+      textArea.style.left = "0";
+      textArea.style.width = "2em";
+      textArea.style.height = "2em";
+      textArea.style.padding = "0";
+      textArea.style.border = "none";
+      textArea.style.outline = "none";
+      textArea.style.boxShadow = "none";
+      textArea.style.background = "transparent";
+      textArea.setAttribute("readonly", "");
+      document.body.appendChild(textArea);
+      textArea.focus();
+      textArea.select();
+      textArea.setSelectionRange(0, 99999);
+
+      try {
+        const successful = document.execCommand('copy');
+        if (successful) {
+          triggerCopySuccess();
+        } else {
+          prompt("Copy email address:", text);
+        }
+      } catch (err) {
+        prompt("Copy email address:", text);
+      }
+      document.body.removeChild(textArea);
+    }
+
+    function triggerCopySuccess() {
+      const btnLabel = document.getElementById('modal-copy-btn-label');
+      if (btnLabel) {
+        btnLabel.textContent = 'Copied!';
+        btnLabel.style.color = '#4ade80';
+        btnLabel.style.borderColor = '#4ade80';
+        setTimeout(() => {
+          btnLabel.textContent = 'Copy';
+          btnLabel.style.color = 'var(--text-faint)';
+          btnLabel.style.borderColor = 'var(--border-subtle)';
+        }, 2200);
+      }
+      showToast('Email copied: shyamal.0423@gmail.com');
+    }
+
+    function copyEmail() {
+      copyEmailAddress('shyamal.0423@gmail.com');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      if (msg) {
+        const span = toast.querySelector('span');
+        if (span) span.textContent = msg;
+      }
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3200);
+    }
+
+    // ==================== 3D PERSPECTIVE CARD TILT PHYSICS ====================
+    (function initCardTilt() {
+      const cards = document.querySelectorAll('.spotlight-card');
+      const isTouch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+      if (isTouch) return; // Keep touch scrolling smooth on mobile
+
+      cards.forEach(card => {
+        card.style.transformStyle = 'preserve-3d';
+        card.style.willChange = 'transform';
+
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+
+          // Radial cursor highlight
+          card.style.setProperty('--mx', `${x}px`);
+          card.style.setProperty('--my', `${y}px`);
+
+          // 3D Tilt calculation
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+          const rotateX = ((y - centerY) / centerY) * -5.5; // Max 5.5 deg
+          const rotateY = ((x - centerX) / centerX) * 5.5;  // Max 5.5 deg
+
+          card.style.transition = 'transform 0.12s ease-out, border-color 0.4s ease';
+          card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateZ(3px)`;
+        });
+
+        card.addEventListener('mouseleave', () => {
+          card.style.transition = 'transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease';
+          card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateZ(0px)';
+        });
+      });
+    })();
+
+    // ==================== ANIMATED NUMBER COUNTERS ON SCROLL ====================
+    (function initCounterAnimations() {
+      const counterElements = document.querySelectorAll('.stat-counter');
+
+      function animateValue(el) {
+        const target = parseFloat(el.getAttribute('data-target'));
+        const decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
+        const suffix = el.getAttribute('data-suffix') || '';
+        const prefix = el.getAttribute('data-prefix') || '';
+        const duration = 1500; // ms
+        const startTime = performance.now();
+
+        function updateCounter(currentTime) {
+          const elapsed = currentTime - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          // Ease-out expo formula
+          const easeProgress = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+          const currentVal = (target * easeProgress).toFixed(decimals);
+
+          el.textContent = `${prefix}${currentVal}${suffix}`;
+
+          if (progress < 1) {
+            requestAnimationFrame(updateCounter);
+          } else {
+            el.textContent = `${prefix}${target.toFixed(decimals)}${suffix}`;
+          }
+        }
+        requestAnimationFrame(updateCounter);
+      }
+
+      const counterObserver = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            animateValue(entry.target);
+            obs.unobserve(entry.target); // Animate once
+          }
+        });
+      }, { threshold: 0.2 });
+
+      counterElements.forEach(el => counterObserver.observe(el));
+    })();
+
+    // ==================== LIVE AI AGENT SIMULATOR (HERO TERMINAL) ====================
+    let currentScenario = "council";
+    let agentTimeout = null;
+
+    const AGENT_SCENARIOS = {
+      council: [
+        { type: "sys", text: "> Initializing MetaAIAgents Council Execution (CrewAI + LangChain)..." },
+        { type: "plan", text: "[Senior Data Scientist]: Profiling BRFSS Heart Disease dataset (253,680 rows × 22 features, 0 missing)..." },
+        { type: "tool", text: "[Feature Architect]: Engineered domain interaction ratios (chol_to_age, bmi_x_bp) -> RFE pruned to 10 surviving features (0.0% loss)..." },
+        { type: "eval", text: "[AI Risk Officer]: Isolation Forest flagged 12,684 anomalies (5.0%) -> Demographic parity audit passed." },
+        { type: "tool", text: "[Lead ML Engineer]: Optuna TPE Sampler optimizing 50 trials across 12 candidate algorithms (0.77s/trial)..." },
+        { type: "success", text: "✓ Council Consensus Approved: Champion Random Forest (98.90% Accuracy | 0.995 AUC-ROC | F1 0.982)." }
+      ],
+      blackbox: [
+        { type: "sys", text: "> Initializing BlackBoxBreaker XAI Engine (SHAP TreeExplainer)..." },
+        { type: "plan", text: "[BlackBoxBreaker]: Decomposing global feature importance across 253,680 test instances..." },
+        { type: "tool", text: "[SHAP Attribution]: Top global drivers -> GenHlth (0.258), Age (0.222), DiffWalk (0.213), HighBP (0.209)..." },
+        { type: "eval", text: "[Local Waterfall]: Patient #402 prediction decomposed: HighBP (+0.14) & GenHlth (+0.18) drive high risk score." },
+        { type: "success", text: "✓ What-If Sensitivity: Normalizing HighBP and GenHlth reduces prediction risk score by 64.2%." }
+      ],
+      adversarial: [
+        { type: "sys", text: "> Initializing AdversarialEngine & Data Leakage Guard (Red-Teaming)..." },
+        { type: "plan", text: "[AdversarialEngine]: Scanning 33 candidate feature matrices for target proxy leakage..." },
+        { type: "tool", text: "[Leakage Detector]: Flagged 2 suspicious features (feat_HeartDisea_squared purity=1.000, feat_HeartDis_x_CholChec purity=0.999)..." },
+        { type: "eval", text: "[DeploymentGuard]: Target proxies automatically quarantined -> Data drift baseline captured for Evidently AI." },
+        { type: "success", text: "✓ Pre-deployment checks passed: Zero leakage risk & certified cross-validation stability." }
+      ],
+      deploy: [
+        { type: "sys", text: "> Initializing ProductionExport Module (FastAPI + Docker + MLflow)..." },
+        { type: "plan", text: "[ProductionBuilder]: Generating champion_model.pkl, schema.json, and FastAPI api.py (456.1 KB ZIP bundle)..." },
+        { type: "tool", text: "[Docker Engine]: Built container with python:3.10-slim base image & pinned dependencies in 2.3s..." },
+        { type: "eval", text: "[FastAPI Uvicorn]: Initialized ASGI /predict endpoint -> simulated live POST request..." },
+        { type: "success", text: "✓ Health Check 200 OK — Mean request inference latency: 28ms (0.43ms single-instance)." }
+      ]
+    };
+
+    function runAgentScenario(key) {
+      currentScenario = key;
+      document.querySelectorAll(".agent-chip").forEach(c => c.classList.remove("active"));
+      const activeChip = document.getElementById("chip-" + key);
+      if (activeChip) activeChip.classList.add("active");
+
+      const box = document.getElementById("terminal-stream-box");
+      const status = document.getElementById("terminal-status-text");
+      if (!box) return;
+
+      if (agentTimeout) clearTimeout(agentTimeout);
+      box.innerHTML = "";
+      if (status) status.textContent = "Running live agent simulation...";
+
+      const lines = AGENT_SCENARIOS[key] || AGENT_SCENARIOS.council;
+      let idx = 0;
+
+      function streamNextLine() {
+        if (idx >= lines.length) {
+          if (status) status.textContent = "Execution finished • Ready";
+          return;
+        }
+        const item = lines[idx];
+        const p = document.createElement("div");
+        p.style.marginBottom = "0.45rem";
+        p.style.opacity = "0";
+        p.style.transform = "translateY(4px)";
+        p.style.transition = "all 0.22s ease";
+
+        if (item.type === "sys") {
+          p.style.color = "#71717a";
+        } else if (item.type === "plan") {
+          p.style.color = "#60a5fa";
+        } else if (item.type === "tool") {
+          p.style.color = "#f59e0b";
+        } else if (item.type === "metric") {
+          p.style.color = "#a1a1aa";
+        } else if (item.type === "eval") {
+          p.style.color = "#c084fc";
+        } else if (item.type === "success") {
+          p.style.color = "#4ade80";
+          p.style.fontWeight = "600";
+        }
+
+        p.textContent = item.text;
+        box.appendChild(p);
+        setTimeout(() => {
+          p.style.opacity = "1";
+          p.style.transform = "translateY(0)";
+        }, 10);
+
+        box.scrollTop = box.scrollHeight;
+        idx++;
+        agentTimeout = setTimeout(streamNextLine, 450);
+      }
+
+      streamNextLine();
+    }
+
+    function rerunCurrentScenario() {
+      runAgentScenario(currentScenario);
+    }
+
+    // Auto-start hero terminal simulation on load
+    window.addEventListener("DOMContentLoaded", () => {
+      runAgentScenario("council");
+    });
+
+    // ==================== VISITOR VIEW NOTIFICATION TO GMAIL ====================
+    (function notifyPortfolioVisit() {
+      const storageKey = 'shyamal_portfolio_visit_ping_' + new Date().toISOString().slice(0, 10);
+      if (sessionStorage.getItem(storageKey)) {
+        return; // Only 1 ping per visitor session per day to avoid spam
+      }
+
+      // Collect informative visitor metadata
+      const referrerUrl = document.referrer || "Direct Link (e.g. Emergent Agent / LinkedIn / Resume)";
+      const payload = {
+        _subject: "⚡ Someone just viewed your AI Engineer Portfolio!",
+        _template: "table",
+        _captcha: "false",
+        Notification: "New Portfolio Visitor",
+        Timestamp: new Date().toLocaleString(),
+        Traffic_Source: referrerUrl,
+        Device_Info: navigator.userAgent,
+        Screen_Size: `${window.innerWidth}x${window.innerHeight} (${window.screen.width}x${window.screen.height})`,
+        Browser_Language: navigator.language || "en",
+        Page_URL: window.location.href
+      };
+
+      fetch("https://formsubmit.co/ajax/shyamal.0423@gmail.com", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify(payload)
+      })
+      .then(res => res.json())
+      .then(data => {
+        sessionStorage.setItem(storageKey, "true");
+        console.log("Visit notification sent to Gmail:", data);
+      })
+      .catch(err => {
+        console.log("Visit ping notification status:", err);
+      });
+    })();
+  </script>
+
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a29624d64af09a55',t:'MTc4NjQzOTgxMQ=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
