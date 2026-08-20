@@ -2,13 +2,13 @@
 ### 🚀 AI Engineer | Agentic AI, GenAI & LLM Workflows
 
 <p align="center">
-  <a href="https://shyamal2304.github.io">
+  <a href="https://www.codewithshyama.me/">
     <img src="https://readme-typing-svg.demolab.com?font=Syne&weight=700&size=24&duration=3000&pause=1000&color=FFFFFF&center=true&vCenter=true&width=650&lines=AI+Engineer+%7C+Agentic+AI+%26+LLM+Workflows;Building+Autonomous+Tool-Using+Agents;MetaAI+AutoML+Creator+(IRJET+Published+IF+8.315);Production+GenAI+%26+MLOps+Pipelines" alt="Typing SVG" />
   </a>
 </p>
 
 <p align="center">
-  <a href="https://shyamal2304.github.io"><img src="https://img.shields.io/badge/🌐_Live_Portfolio-shyamal2304.github.io-000000?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Live Portfolio" /></a>
+  <a href="https://www.codewithshyama.me/"><img src="https://img.shields.io/badge/%F0%9F%8C%90_Live_Portfolio-codewithshyama.me-000000?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Live Portfolio" /></a>
   <a href="https://linkedin.com/in/shyamal-s-36678031a"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
   <a href="mailto:shyamal.0423@gmail.com"><img src="https://img.shields.io/badge/Email-shyamal.0423@gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
 </p>
@@ -108,10 +108,10 @@ Engineered a classification pipeline to forecast commercial flight cancellation 
 
 ## 📬 Let's Connect
 
-- 🌐 **Portfolio Website:** [shyamal2304.github.io](https://shyamal2304.github.io)
+- 🌐 **Portfolio Website:** [codewithshyama.me](https://www.codewithshyama.me/)
 - 💼 **LinkedIn:** [linkedin.com/in/shyamal-s-36678031a](https://linkedin.com/in/shyamal-s-36678031a)
 - 📧 **Email:** [shyamal.0423@gmail.com](mailto:shyamal.0423@gmail.com)
-- 📄 **Resume:** [Download Resume PDF](https://shyamal2304.github.io/Shyamal_Resume.pdf)
+- 📄 **Resume:** [Download Resume PDF](https://www.codewithshyama.me/Shyamal_Resume.pdf)
 
 <p align="center">
   <i>⚡ "The model is only 5% of ML. Real engineering automates the other 95%."</i>
