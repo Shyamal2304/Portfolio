@@ -6,9 +6,12 @@
   <title>Shyamal — AI Engineer | Agentic AI, GenAI &amp; LLM Workflows</title>
   <meta name="description" content="AI Engineer specializing in Agentic AI, Generative AI, RAG, and LLM workflows. End-to-end autonomous systems, AutoML pipelines, and production MLOps." />
   <meta name="author" content="Shyamal" />
+  <meta name="theme-color" content="#050505" />
+  <link rel="canonical" href="https://www.codewithshyama.me/" />
   <meta property="og:title" content="Shyamal — AI Engineer" />
   <meta property="og:description" content="Agentic AI, GenAI &amp; LLM Workflows | Autonomous multi-agent pipelines &amp; AutoML" />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.codewithshyama.me/" />
 
   <!-- Google Fonts: Syne (Display), Outfit (Body), JetBrains Mono (Tech/Mono) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -48,6 +51,19 @@
       background-color: var(--bg-dark);
       color: var(--text-main);
       font-family: var(--font-body);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 100;
+      width: var(--scroll-progress, 0%);
+      height: 2px;
+      background: linear-gradient(90deg, #60a5fa, #ffffff 60%, #4ade80);
+      pointer-events: none;
+      transition: width 0.08s linear;
     }
 
     body {
@@ -513,6 +529,16 @@
         gap: 3.5rem !important;
       }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .marquee-track { animation: none; }
+    }
   </style>
 </head>
 <body>
@@ -524,7 +550,7 @@
   <header id="main-header" class="nav-bar">
     <div class="container-custom" style="padding-top: 1.25rem; padding-bottom: 1.25rem; display: flex; align-items: center; justify-content: space-between;">
       <a href="#top" class="font-display" style="font-size: 1.25rem; font-weight: 800; text-decoration: none; color: #ffffff; letter-spacing: -0.02em;">
-        Shyamal<span style="color: var(--text-dim); font-weight: 600;">.ai</span>
+        Shyamal
       </a>
 
       <!-- Desktop Links -->
@@ -1154,7 +1180,7 @@
               <i data-lucide="mail" style="width: 22px; height: 22px; color: var(--text-muted);"></i>
               <div>
                 <div class="font-mono" style="font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--text-faint);">Email (Click to Copy)</div>
-                <div class="font-body" style="font-size: 0.95rem; color: #ffffff; margin-top: 0.2rem;"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="52213a2b333f333e7c6266606112353f333b3e7c313d3f">[email&#160;protected]</a></div>
+                <div class="font-body" style="font-size: 0.95rem; color: #ffffff; margin-top: 0.2rem;">shyamal.0423@gmail.com</div>
               </div>
             </div>
             <i data-lucide="copy" style="width: 16px; height: 16px; color: var(--text-faint);"></i>
@@ -1310,7 +1336,7 @@
               </div>
               <div>
                 <div class="font-display" style="font-size: 0.95rem; font-weight: 700; color: #ffffff;">Copy Email Address</div>
-                <div class="font-mono" style="font-size: 0.72rem; color: #93c5fd;"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="f3809b8a929e929fddc3c7c1c0b3949e929a9fdd909c9e">[email&#160;protected]</a></div>
+                <div class="font-mono" style="font-size: 0.72rem; color: #93c5fd;">shyamal.0423@gmail.com</div>
               </div>
             </div>
             <span class="font-mono" style="font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-faint); border: 1px solid var(--border-subtle); padding: 0.3rem 0.6rem; border-radius: 999px;" id="modal-copy-btn-label">Copy</span>
@@ -1359,7 +1385,7 @@
           </div>
 
           <!-- Action 5: Default Mail Client -->
-          <a href="/cdn-cgi/l/email-protection#4a3922332b272b26647a7e78790a2d272b23266429252775393f28202f293e770b036f787a0f242d23242f2f3823242d6f787a03243b3f233833" class="spotlight-card" style="padding: 1rem 1.25rem; display: flex; align-items: center; justify-content: space-between; text-decoration: none; background: #08080a; border-color: rgba(255,255,255,0.12); cursor: pointer;">
+          <a href="mailto:shyamal.0423@gmail.com" class="spotlight-card" style="padding: 1rem 1.25rem; display: flex; align-items: center; justify-content: space-between; text-decoration: none; background: #08080a; border-color: rgba(255,255,255,0.12); cursor: pointer;">
             <div style="display: flex; align-items: center; gap: 1rem;">
               <div style="width: 38px; height: 38px; border-radius: 10px; background: rgba(168, 85, 247, 0.12); display: flex; align-items: center; justify-content: center; color: #c084fc;">
                 <i data-lucide="send" style="width: 18px; height: 18px;"></i>
@@ -1407,10 +1433,7 @@
   </div>
 
   <!-- ==================== SCRIPTS & INTERACTIVITY ==================== -->
-  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
-    // Initialize Lucide Icons
-    lucide.createIcons();
-
+  <script>
     // Set Dynamic Year
     document.getElementById('current-year').textContent = new Date().getFullYear();
 
@@ -1488,7 +1511,7 @@
           const mdx = mouse.x - n.x;
           const mdy = mouse.y - n.y;
           const md = Math.hypot(mdx, mdy);
-          if (md < 170) {
+          if (md > 0 && md < 170) {
             n.x += (mdx / md) * 0.4;
             n.y += (mdy / md) * 0.4;
           }
@@ -1550,7 +1573,12 @@
       } else {
         header.classList.remove('scrolled');
       }
+
+      const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = scrollableHeight > 0 ? (window.scrollY / scrollableHeight) * 100 : 0;
+      document.documentElement.style.setProperty('--scroll-progress', `${progress}%`);
     });
+    window.dispatchEvent(new Event('scroll'));
 
     // ==================== REVEAL ON SCROLL ====================
     const revealElements = document.querySelectorAll('.reveal-elem');
@@ -2450,5 +2478,5 @@
     })();
   </script>
 
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a29624d64af09a55',t:'MTc4NjQzOTgxMQ=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+  </body>
 </html>
